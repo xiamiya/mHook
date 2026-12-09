@@ -1,9 +1,9 @@
 {
-  "version": "2.1.9",
-  "name": "mhook_v2.1.9",
-  "notes": "沙箱脱壳适配网易易盾",
-  "url": "https://github.com/xiamiya/mHook/releases/download/v2.1.9/mhook_v2.1.9.apk",
-  "size": 58571236,
-  "published_at": "2026-11-07T11:31:45Z",
-  "page": "https://github.com/xiamiya/mHook/releases/tag/v2.1.9"
+  "version": "3.1.3",
+  "name": "mHook Pro 3.1.3",
+  "notes": "全新版本 mhook pro\n新增云脱壳 免root脱壳最好方案",
+  "url": "https://github.com/xiamiya/mHook/releases/download/v3.1.3/mhook-pro-3.1.3.apk",
+  "size": 57571334,
+  "published_at": "2026-12-09T12:02:13Z",
+  "page": "https://github.com/xiamiya/mHook/releases/tag/v3.1.3"
 }
