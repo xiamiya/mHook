@@ -1,9 +1,9 @@
 {
-  "version": "3.1.3",
-  "name": "mHook Pro 3.1.3",
-  "notes": "全新版本 mhook pro\n新增云脱壳 免root脱壳最好方案",
-  "url": "https://github.com/xiamiya/mHook/releases/download/v3.1.3/mhook-pro-3.1.3.apk",
-  "size": 57571334,
-  "published_at": "2026-12-09T12:02:13Z",
-  "page": "https://github.com/xiamiya/mHook/releases/tag/v3.1.3"
+  "version": "3.1.5",
+  "name": "mHook Pro 3.1.5",
+  "notes": "全新版本 mhook pro\n新增云脱壳 免root脱壳最好方案\n修复公告拉取、切换新域名 mhook.pro",
+  "url": "https://github.com/xiamiya/mHook/releases/download/v3.1.5/mhook-pro-3.1.5.apk",
+  "size": 57571338,
+  "published_at": "2026-12-11T06:25:33Z",
+  "page": "https://github.com/xiamiya/mHook/releases/tag/v3.1.5"
 }
