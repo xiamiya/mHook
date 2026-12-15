@@ -1,9 +1,9 @@
 {
-  "version": "3.1.8",
-  "name": "mHook Pro 3.1.8",
-  "notes": "更新过签方式为fux1.7.10模板 支持安卓17",
-  "url": "https://github.com/xiamiya/mHook/releases/download/v3.1.8/mhook-pro-3.1.8.apk",
-  "size": 57673916,
-  "published_at": "2026-12-14T14:41:47Z",
-  "page": "https://github.com/xiamiya/mHook/releases/tag/v3.1.8"
+  "version": "3.1.9",
+  "name": "mHook Pro 3.1.9",
+  "notes": "修改云脱壳断点续传问题 移除部分无效控件",
+  "url": "https://github.com/xiamiya/mHook/releases/download/v3.1.9/mhook-pro-3.1.9.apk",
+  "size": 57675348,
+  "published_at": "2026-12-15T12:16:33Z",
+  "page": "https://github.com/xiamiya/mHook/releases/tag/v3.1.9"
 }
