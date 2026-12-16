@@ -1,9 +1,9 @@
 {
-  "version": "3.1.9",
-  "name": "mHook Pro 3.1.9",
-  "notes": "修改云脱壳断点续传问题 移除部分无效控件",
-  "url": "https://github.com/xiamiya/mHook/releases/download/v3.1.9/mhook-pro-3.1.9.apk",
-  "size": 57675348,
-  "published_at": "2026-12-15T12:16:33Z",
-  "page": "https://github.com/xiamiya/mHook/releases/tag/v3.1.9"
+  "version": "3.2.1",
+  "name": "mHook Pro 3.2.1",
+  "notes": "修复应用行为控制与自定义 Hook 功能失效的问题；完善弹窗检测逻辑，新增对更多弹窗类型的识别与记录。",
+  "url": "https://github.com/xiamiya/mHook/releases/download/v3.2.1/mhook-pro-3.2.1.apk",
+  "size": 57682049,
+  "published_at": "2026-12-16T12:15:24Z",
+  "page": "https://github.com/xiamiya/mHook/releases/tag/v3.2.1"
 }
