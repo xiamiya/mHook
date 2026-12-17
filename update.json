@@ -1,9 +1,9 @@
 {
-  "version": "3.2.1",
-  "name": "mHook Pro 3.2.1",
-  "notes": "修复应用行为控制与自定义 Hook 功能失效的问题；完善弹窗检测逻辑，新增对更多弹窗类型的识别与记录。",
-  "url": "https://github.com/xiamiya/mHook/releases/download/v3.2.1/mhook-pro-3.2.1.apk",
-  "size": 57682049,
-  "published_at": "2026-12-16T12:15:24Z",
-  "page": "https://github.com/xiamiya/mHook/releases/tag/v3.2.1"
+  "version": "3.2.2",
+  "name": "mHook Pro 3.2.2",
+  "notes": "内存分析新增“原生扫描”与“原生扫描 + 主动调用”两种深度分析模式，可从运行中的应用进程内存中提取已解密、动态加载的 DEX 文件",
+  "url": "https://github.com/xiamiya/mHook/releases/download/v3.2.2/mhook-pro-3.2.2.apk",
+  "size": 57731666,
+  "published_at": "2026-12-17T14:25:39Z",
+  "page": "https://github.com/xiamiya/mHook/releases/tag/v3.2.2"
 }
