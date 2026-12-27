@@ -389,13 +389,13 @@ public class FridaDebugActivity extends Activity {
     private void updateTargetLabel(String pkg, String appName) {
         if (pkg == null || pkg.isEmpty()) {
             tvTargetApp.setText("点击选择目标应用");
-            tvTargetApp.setTextColor(getResources().getColor(R.color.glass_text_primary));
+            tvTargetApp.setTextColor(getResources().getColor(R.color.md_text_primary));
             tvTargetPkg.setVisibility(View.GONE);
             updateFloatView();
             return;
         }
         tvTargetApp.setText(appName != null && !appName.isEmpty() ? appName : pkg);
-        tvTargetApp.setTextColor(getResources().getColor(R.color.glass_accent_cyan));
+        tvTargetApp.setTextColor(getResources().getColor(R.color.md_primary));
         tvTargetPkg.setText(pkg);
         tvTargetPkg.setVisibility(View.VISIBLE);
         updateFloatView();

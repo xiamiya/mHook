@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_home_gradient"
+    android:background="@color/md_bg"
     android:orientation="vertical">
 
     <LinearLayout
@@ -25,14 +25,14 @@
             android:foreground="?android:attr/selectableItemBackgroundBorderless"
             android:padding="8dp"
             android:src="@drawable/ic_back"
-            android:tint="@color/glass_text_primary" />
+            android:tint="@color/md_text_primary" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginLeft="8dp"
             android:text="AI 设置"
-            android:textColor="@color/glass_text_primary"
+            android:textColor="@color/md_text_primary"
             android:textSize="20sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -54,7 +54,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="@drawable/bg_glass_card"
+                android:background="@drawable/md_card_bg"
                 android:paddingLeft="16dp"
                 android:paddingRight="16dp">
 
@@ -74,7 +74,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="API 地址"
-                            android:textColor="@color/glass_text_secondary"
+                            android:textColor="@color/md_text_secondary"
                             android:textSize="12sp" />
 
                         <EditText
@@ -84,8 +84,8 @@
                             android:background="@android:color/transparent"
                             android:hint="https://api.openai.com/v1"
                             android:inputType="textUri"
-                            android:textColor="@color/glass_text_primary"
-                            android:textColorHint="@color/glass_text_tertiary"
+                            android:textColor="@color/md_text_primary"
+                            android:textColorHint="@color/md_text_tertiary"
                             android:textSize="15sp" />
                     </LinearLayout>
 
@@ -107,7 +107,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="API Key"
-                                android:textColor="@color/glass_text_secondary"
+                                android:textColor="@color/md_text_secondary"
                                 android:textSize="12sp" />
 
                             <EditText
@@ -117,8 +117,8 @@
                                 android:background="@android:color/transparent"
                                 android:hint="sk-..."
                                 android:inputType="textPassword"
-                                android:textColor="@color/glass_text_primary"
-                                android:textColorHint="@color/glass_text_tertiary"
+                                android:textColor="@color/md_text_primary"
+                                android:textColorHint="@color/md_text_tertiary"
                                 android:textSize="15sp" />
                         </LinearLayout>
 
@@ -132,7 +132,7 @@
                             android:foreground="?android:attr/selectableItemBackgroundBorderless"
                             android:padding="6dp"
                             android:src="@drawable/ic_eye"
-                            android:tint="@color/glass_text_tertiary" />
+                            android:tint="@color/md_text_tertiary" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -146,7 +146,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="模型"
-                            android:textColor="@color/glass_text_secondary"
+                            android:textColor="@color/md_text_secondary"
                             android:textSize="12sp" />
 
                         <EditText
@@ -156,8 +156,8 @@
                             android:background="@android:color/transparent"
                             android:hint="gpt-4o-mini"
                             android:inputType="text"
-                            android:textColor="@color/glass_text_primary"
-                            android:textColorHint="@color/glass_text_tertiary"
+                            android:textColor="@color/md_text_primary"
+                            android:textColorHint="@color/md_text_tertiary"
                             android:textSize="15sp" />
                     </LinearLayout>
 
@@ -172,7 +172,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Max Tokens"
-                            android:textColor="@color/glass_text_secondary"
+                            android:textColor="@color/md_text_secondary"
                             android:textSize="12sp" />
 
                         <EditText
@@ -182,8 +182,8 @@
                             android:background="@android:color/transparent"
                             android:hint="2048"
                             android:inputType="number"
-                            android:textColor="@color/glass_text_primary"
-                            android:textColorHint="@color/glass_text_tertiary"
+                            android:textColor="@color/md_text_primary"
+                            android:textColorHint="@color/md_text_tertiary"
                             android:textSize="15sp" />
                     </LinearLayout>
 
@@ -198,7 +198,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="最大工具调用轮数"
-                            android:textColor="@color/glass_text_secondary"
+                            android:textColor="@color/md_text_secondary"
                             android:textSize="12sp" />
 
                         <EditText
@@ -208,8 +208,8 @@
                             android:background="@android:color/transparent"
                             android:hint="32"
                             android:inputType="number"
-                            android:textColor="@color/glass_text_primary"
-                            android:textColorHint="@color/glass_text_tertiary"
+                            android:textColor="@color/md_text_primary"
+                            android:textColorHint="@color/md_text_tertiary"
                             android:textSize="15sp" />
                     </LinearLayout>
 
@@ -224,7 +224,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="自定义提示词（附加到所有 AI 场景，优先级最高）"
-                            android:textColor="@color/glass_text_secondary"
+                            android:textColor="@color/md_text_secondary"
                             android:textSize="12sp" />
 
                         <EditText
@@ -236,8 +236,8 @@
                             android:hint="例如：始终用中文回答；优先给出可一键导入的 Hook 配置"
                             android:inputType="textMultiLine"
                             android:minLines="4"
-                            android:textColor="@color/glass_text_primary"
-                            android:textColorHint="@color/glass_text_tertiary"
+                            android:textColor="@color/md_text_primary"
+                            android:textColorHint="@color/md_text_tertiary"
                             android:textSize="14sp" />
                     </LinearLayout>
 
@@ -263,14 +263,14 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="技能管理"
-                                android:textColor="@color/glass_text_primary"
+                                android:textColor="@color/md_text_primary"
                                 android:textSize="15sp" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="查看/新建/编辑/删除 AI 逆向技能"
-                                android:textColor="@color/glass_text_tertiary"
+                                android:textColor="@color/md_text_tertiary"
                                 android:textSize="11sp" />
                         </LinearLayout>
 
@@ -279,7 +279,7 @@
                             android:layout_height="20dp"
                             android:src="@drawable/ic_back"
                             android:rotation="180"
-                            android:tint="@color/glass_text_tertiary" />
+                            android:tint="@color/md_text_tertiary" />
                     </LinearLayout>
 
                     <TextView
@@ -287,9 +287,9 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="14dp"
-                        android:background="@drawable/bg_glass_btn"
+                        android:background="@drawable/md_button_outline"
                         android:padding="10dp"
-                        android:textColor="@color/glass_accent_cyan"
+                        android:textColor="@color/md_primary"
                         android:textSize="12sp"
                         android:visibility="gone" />
                 </LinearLayout>
@@ -308,7 +308,7 @@
                     android:layout_height="56dp"
                     android:layout_weight="1"
                     android:layout_marginRight="4dp"
-                    android:background="@drawable/bg_glass_btn"
+                    android:background="@drawable/md_button_outline"
                     android:clickable="true"
                     android:focusable="true"
                     android:foreground="?android:attr/selectableItemBackground"
@@ -319,14 +319,14 @@
                         android:layout_width="22dp"
                         android:layout_height="22dp"
                         android:src="@drawable/ic_analyze"
-                        android:tint="@color/glass_accent_cyan" />
+                        android:tint="@color/md_primary" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:text="连接测试"
-                        android:textColor="@color/glass_accent_cyan"
+                        android:textColor="@color/md_primary"
                         android:textSize="11sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -338,7 +338,7 @@
                     android:layout_weight="1"
                     android:layout_marginLeft="4dp"
                     android:layout_marginRight="4dp"
-                    android:background="@drawable/bg_glass_btn"
+                    android:background="@drawable/md_button_outline"
                     android:clickable="true"
                     android:focusable="true"
                     android:foreground="?android:attr/selectableItemBackground"
@@ -349,14 +349,14 @@
                         android:layout_width="22dp"
                         android:layout_height="22dp"
                         android:src="@drawable/ic_back"
-                        android:tint="@color/glass_text_secondary" />
+                        android:tint="@color/md_text_secondary" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:text="取消"
-                        android:textColor="@color/glass_text_secondary"
+                        android:textColor="@color/md_text_secondary"
                         android:textSize="11sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -367,7 +367,7 @@
                     android:layout_height="56dp"
                     android:layout_weight="1"
                     android:layout_marginLeft="4dp"
-                    android:background="@drawable/bg_glass_btn"
+                    android:background="@drawable/md_button_outline"
                     android:clickable="true"
                     android:focusable="true"
                     android:foreground="?android:attr/selectableItemBackground"
@@ -378,14 +378,14 @@
                         android:layout_width="22dp"
                         android:layout_height="22dp"
                         android:src="@drawable/ic_save"
-                        android:tint="@color/glass_accent_green" />
+                        android:tint="@color/md_success" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:text="保存"
-                        android:textColor="@color/glass_accent_green"
+                        android:textColor="@color/md_success"
                         android:textSize="11sp"
                         android:textStyle="bold" />
                 </LinearLayout>

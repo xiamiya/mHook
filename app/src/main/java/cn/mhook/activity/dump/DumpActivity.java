@@ -323,7 +323,7 @@ public class DumpActivity extends Activity {
         }
         // 2) FileProvider 目录 uri
         try {
-            Uri fp = FileProvider.getUriForFile(this, "cn.mhook.mhook.fileProvider", dir);
+            Uri fp = FileProvider.getUriForFile(this, getPackageName() + ".fileProvider", dir);
             Intent i2 = new Intent(Intent.ACTION_VIEW);
             i2.setDataAndType(fp, "resource/folder");
             i2.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
@@ -371,14 +371,19 @@ public class DumpActivity extends Activity {
                 if (datas.size() > 0) {
                     datas.clear();
                 }
-                java.util.List<File> fileList = RxFileTool.listFilesInDir(mDir, false);
+                java.util.List<File> fileList = cn.mhook.mData.listDir(mDir);
                 if (fileList != null) {
                     for (File file : fileList) {
                         String filePath = file.getPath();
                         if (RxFileTool.fileExists(filePath + "/dump")) {
                             String pkg = file.getName();
-                            if (pkg.contains(query) || RxAppTool.getAppName(DumpActivity.this, pkg).contains(query)) {
-                                datas.add(new SelectAppItem(pkg, RxAppTool.getAppVersionName(DumpActivity.this, pkg), RxAppTool.getAppName(DumpActivity.this, pkg), false));
+                            // 已卸载/改名/残留的包名查不到应用名（返回 null），不能直接 .contains 否则后台线程 NPE 导致闪退
+                            String appName = RxAppTool.getAppName(DumpActivity.this, pkg);
+                            if (appName == null) {
+                                appName = pkg;
+                            }
+                            if (pkg.contains(query) || appName.contains(query)) {
+                                datas.add(new SelectAppItem(pkg, RxAppTool.getAppVersionName(DumpActivity.this, pkg), appName, false));
                             }
                         }
                     }

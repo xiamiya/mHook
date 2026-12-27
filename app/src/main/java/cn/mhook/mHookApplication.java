@@ -10,7 +10,6 @@ import com.qmuiteam.qmui.arch.QMUISwipeBackActivityManager;
 import com.tamsiree.rxkit.RxAppTool;
 import com.tamsiree.rxkit.RxShellTool;
 import com.tamsiree.rxkit.RxTool;
-import com.tencent.bugly.crashreport.CrashReport;
 
 import java.io.File;
 
@@ -29,12 +28,6 @@ public class mHookApplication extends Application {
     @Override
     protected void attachBaseContext(Context base) {
         super.attachBaseContext(base);
-        // Bugly 崩溃上报（AppID 来自 Bugly 平台，4.1.9.3 用 CrashReport.initCrashReport）
-        try {
-            CrashReport.initCrashReport(this, "3f0b2cfeba", false);
-        } catch (Throwable t) {
-            // bugly init failure should not break the host app
-        }
         try {
             BlackBoxCore.get().doAttachBaseContext(base, new ClientConfiguration() {
                 @Override
@@ -85,6 +78,14 @@ public class mHookApplication extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        // 启动内嵌 Python（Chaquopy），供 360 静态脱壳的 zstd 解压使用
+        try {
+            if (!com.chaquo.python.Python.isStarted()) {
+                com.chaquo.python.Python.start(new com.chaquo.python.android.AndroidPlatform(this));
+            }
+        } catch (Throwable t) {
+            // Python 启动失败不应影响主流程
+        }
         try {
             BlackBoxCore.get().doCreate();
         } catch (Throwable t) {
@@ -111,25 +112,52 @@ public class mHookApplication extends Application {
         su.init(this);
 
         // 兜底：BlackBox 的 SimpleCrashFix 会覆盖全局异常处理器并吞掉部分 Java 异常，
-        // 这里在最外层再包一层，确保所有 Java 异常都能上报 Bugly，然后交给原处理器。
-        installBuglyCrashForwarder();
+        // 这里在最外层再包一层，确保所有 Java 异常都能落盘，然后交给原处理器。
+        installCrashForwarder();
     }
 
-    private static void installBuglyCrashForwarder() {
+    private static void installCrashForwarder() {
         try {
             final Thread.UncaughtExceptionHandler prev = Thread.getDefaultUncaughtExceptionHandler();
             Thread.setDefaultUncaughtExceptionHandler(new Thread.UncaughtExceptionHandler() {
                 @Override
                 public void uncaughtException(Thread thread, Throwable throwable) {
-                    try {
-                        CrashReport.postCatchedException(throwable, thread);
-                    } catch (Throwable ignored) {
-                    }
+                    dumpCrashToFile(thread, throwable);
                     if (prev != null) {
                         prev.uncaughtException(thread, throwable);
                     }
                 }
             });
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /**
+     * 崩溃堆栈落盘：Download/mhook_dump/crash_时间.txt。
+     * 开源版本不接入第三方崩溃上报，只落本地文件，方便用户把文件发给开发者。
+     */
+    private static void dumpCrashToFile(Thread thread, Throwable t) {
+        try {
+            java.io.File dir = new java.io.File(android.os.Environment
+                    .getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOWNLOADS),
+                    "mhook_dump");
+            if (!dir.exists() && !dir.mkdirs()) {
+                return;
+            }
+            String stamp = new java.text.SimpleDateFormat("yyyyMMdd_HHmmss", java.util.Locale.US)
+                    .format(new java.util.Date());
+            java.io.File f = new java.io.File(dir, "crash_" + stamp + ".txt");
+            java.io.PrintWriter w = new java.io.PrintWriter(new java.io.FileWriter(f, true));
+            try {
+                w.println("mHook Pro crash");
+                w.println("time  = " + new java.util.Date());
+                w.println("thread= " + (thread == null ? "?" : thread.getName()));
+                w.println("pkg   = " + (context == null ? "?" : context.getPackageName()));
+                t.printStackTrace(w);
+            } finally {
+                w.flush();
+                w.close();
+            }
         } catch (Throwable ignored) {
         }
     }

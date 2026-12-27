@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_home_gradient"
+    android:background="@color/md_bg"
     android:orientation="vertical">
 
     <LinearLayout
@@ -25,7 +25,7 @@
             android:foreground="?android:attr/selectableItemBackgroundBorderless"
             android:padding="8dp"
             android:src="@drawable/ic_back"
-            android:tint="@color/glass_text_primary" />
+            android:tint="@color/md_text_primary" />
 
         <TextView
             android:id="@+id/xpai_title"
@@ -36,7 +36,7 @@
             android:clickable="true"
             android:focusable="true"
             android:text="XP模块分析AI版"
-            android:textColor="@color/glass_text_primary"
+            android:textColor="@color/md_text_primary"
             android:textSize="20sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -49,7 +49,7 @@
         android:paddingRight="20dp"
         android:paddingBottom="10dp"
         android:text="选择 XP 模块 APK，选中后自动用 dexlib2 提取并显示 hook 点与混淆评估，再由你决定是否用 AI 生成配置。"
-        android:textColor="@color/glass_text_secondary"
+        android:textColor="@color/md_text_secondary"
         android:textSize="13sp" />
 
     <!-- 操作按钮组 -->
@@ -67,7 +67,7 @@
             android:layout_height="64dp"
             android:layout_weight="1"
             android:layout_marginRight="5dp"
-            android:background="@drawable/bg_glass_btn"
+            android:background="@drawable/md_button_outline"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?android:attr/selectableItemBackground"
@@ -79,7 +79,7 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_hook"
-                android:tint="@color/glass_accent_blue" />
+                android:tint="@color/md_primary" />
 
             <TextView
                 android:id="@+id/xpai_select_label"
@@ -87,7 +87,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="选择APK"
-                android:textColor="@color/glass_accent_blue"
+                android:textColor="@color/md_primary"
                 android:textSize="12sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -99,7 +99,7 @@
             android:layout_weight="1"
             android:layout_marginLeft="5dp"
             android:layout_marginRight="5dp"
-            android:background="@drawable/bg_glass_btn"
+            android:background="@drawable/md_button_outline"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?android:attr/selectableItemBackground"
@@ -111,7 +111,7 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_play"
-                android:tint="@color/glass_accent_cyan" />
+                android:tint="@color/md_primary" />
 
             <TextView
                 android:id="@+id/xpai_run_label"
@@ -119,7 +119,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="开始AI分析"
-                android:textColor="@color/glass_accent_cyan"
+                android:textColor="@color/md_primary"
                 android:textSize="12sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -130,7 +130,7 @@
             android:layout_height="64dp"
             android:layout_weight="1"
             android:layout_marginLeft="5dp"
-            android:background="@drawable/bg_glass_btn"
+            android:background="@drawable/md_button_outline"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?android:attr/selectableItemBackground"
@@ -142,7 +142,7 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_save"
-                android:tint="@color/glass_accent_green" />
+                android:tint="@color/md_success" />
 
             <TextView
                 android:id="@+id/xpai_import_label"
@@ -150,7 +150,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:text="导入"
-                android:textColor="@color/glass_accent_green"
+                android:textColor="@color/md_success"
                 android:textSize="12sp"
                 android:textStyle="bold" />
         </LinearLayout>

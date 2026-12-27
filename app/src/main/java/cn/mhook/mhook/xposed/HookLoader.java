@@ -24,7 +24,7 @@ public class HookLoader implements IXposedHookLoadPackage, IXposedHookZygoteInit
     /**
      * 当前Xposed模块的包名,方便寻找apk文件
      */
-    private final static String modulePackageName = "cn.mhook.mhook";
+    public final static String modulePackageName = "xm.mhook.pro";
 
     /**
      * 实际hook逻辑处理类
@@ -102,6 +102,12 @@ public class HookLoader implements IXposedHookLoadPackage, IXposedHookZygoteInit
     @Override
     public void initZygote(IXposedHookZygoteInit.StartupParam startupParam) {
         this.startupparam = startupParam;
+        // 模块被框架加载时写一个进程级标记，Zygote fork 出的应用进程会继承该属性。
+        // App 侧据此判断模块是否启用，不依赖「把自己的进程加入作用域」（LSPosed 不支持）。
+        try {
+            System.setProperty("mhook.xp.active", "1");
+        } catch (Throwable ignored) {
+        }
     }
 
     private Class<?> getApkClass(String modulePackageName) throws Throwable {

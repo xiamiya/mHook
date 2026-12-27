@@ -45,7 +45,8 @@ public class Dialog {
                    viewId = view.getId();
                 }
 
-                String mPackageName="cn.mhook.mhook";
+                // 模块包名必须是 applicationId，不能用 Java 包名（cn.mhook.mhook）
+                String mPackageName = cn.mhook.mhook.xposed.HookLoader.modulePackageName;
                 String mActivityName="cn.mhook.activity.DialogActivity";
                 JSONObject data = new JSONObject();
                 data.put("pkg",H.pkg);

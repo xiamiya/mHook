@@ -28,7 +28,7 @@ public class ThanksActivity extends Activity {
         });
     }
 
-    private String buildThanks() {
+    public static String buildThanks() {
         return "本应用基于以下开源项目构建，感谢所有开源作者的贡献：\n\n"
                 + "【核心框架】\n"
                 + "BlackBox 虚拟沙箱引擎（top.niunaijun / BlackBoxReborn）\n"
@@ -73,7 +73,6 @@ public class ThanksActivity extends Activity {
                 + "EventBus（greenrobot）\n"
                 + "fastjson（alibaba）\n"
                 + "RxShell（darken）\n"
-                + "Bugly（Tencent）\n"
                 + "AndroidX 系列组件（Google）\n"
                 + "Kotlin（JetBrains）\n\n"
                 + "【知识与文档】\n"

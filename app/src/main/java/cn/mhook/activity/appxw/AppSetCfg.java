@@ -76,7 +76,7 @@ public class AppSetCfg extends Activity {
     private void addSectionTitle(String text) {
         TextView t = new TextView(this);
         t.setText(text);
-        t.setTextColor(getResources().getColor(R.color.glass_text_secondary));
+        t.setTextColor(getResources().getColor(R.color.md_text_secondary));
         t.setTextSize(13);
         t.setTypeface(t.getTypeface(), android.graphics.Typeface.BOLD);
         t.setPadding(dp(4), dp(14), 0, dp(4));
@@ -89,7 +89,7 @@ public class AppSetCfg extends Activity {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(android.view.Gravity.CENTER_VERTICAL);
-        row.setBackgroundResource(R.drawable.bg_glass_card);
+        row.setBackgroundResource(R.drawable.md_card_bg);
         row.setClickable(true);
         row.setFocusable(true);
         android.util.TypedValue outValue = new android.util.TypedValue();
@@ -107,7 +107,7 @@ public class AppSetCfg extends Activity {
     private TextView addRowTitle(LinearLayout row, String title) {
         TextView t = new TextView(this);
         t.setText(title);
-        t.setTextColor(getResources().getColor(R.color.glass_text_primary));
+        t.setTextColor(getResources().getColor(R.color.md_text_primary));
         t.setTextSize(15);
         t.setTypeface(t.getTypeface(), android.graphics.Typeface.BOLD);
         row.addView(t, new LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f));
@@ -116,7 +116,7 @@ public class AppSetCfg extends Activity {
 
     private TextView addRowValue(LinearLayout row) {
         TextView v = new TextView(this);
-        v.setTextColor(getResources().getColor(R.color.glass_text_tertiary));
+        v.setTextColor(getResources().getColor(R.color.md_text_tertiary));
         v.setTextSize(13);
         row.addView(v, new LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT,
@@ -129,7 +129,7 @@ public class AppSetCfg extends Activity {
         addRowTitle(row, "应用（点击启动）");
         TextView v = addRowValue(row);
         v.setText(RxAppTool.getAppName(this, pkg));
-        v.setTextColor(getResources().getColor(R.color.glass_text_secondary));
+        v.setTextColor(getResources().getColor(R.color.md_text_secondary));
         row.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -165,7 +165,7 @@ public class AppSetCfg extends Activity {
     private void refreshStatus(TextView v, String tag) {
         boolean on = getEnable(tag);
         v.setText(on ? "已开启" : "未开启");
-        v.setTextColor(getResources().getColor(on ? R.color.glass_accent_green : R.color.glass_text_tertiary));
+        v.setTextColor(getResources().getColor(on ? R.color.md_success : R.color.md_text_tertiary));
     }
 
     /** 字符串配置行：点击弹出输入框，保存为 tag 对应字段。 */
@@ -180,7 +180,7 @@ public class AppSetCfg extends Activity {
                 final EditText input = new EditText(AppSetCfg.this);
                 input.setHint("留空则清除");
                 input.setText(getTextCfg(tag));
-                input.setTextColor(getResources().getColor(R.color.glass_text_primary));
+                input.setTextColor(getResources().getColor(R.color.md_text_primary));
                 input.setTextSize(14);
                 new AlertDialog.Builder(AppSetCfg.this)
                         .setTitle(name)
@@ -205,7 +205,7 @@ public class AppSetCfg extends Activity {
         String val = getTextCfg(tag);
         boolean empty = val == null || val.isEmpty();
         v.setText(empty ? "未配置" : (val.length() > 20 ? val.substring(0, 20) + "…" : val));
-        v.setTextColor(getResources().getColor(empty ? R.color.glass_text_tertiary : R.color.glass_accent_green));
+        v.setTextColor(getResources().getColor(empty ? R.color.md_text_tertiary : R.color.md_success));
     }
 
     private String getTextCfg(String tag) {
@@ -255,7 +255,7 @@ public class AppSetCfg extends Activity {
     private void refreshLevelStatus(TextView v, String tag) {
         int level = getLevelCfg(tag);
         v.setText("Lv." + level);
-        v.setTextColor(getResources().getColor(R.color.glass_accent_green));
+        v.setTextColor(getResources().getColor(R.color.md_success));
     }
 
     private int getLevelCfg(String tag) {
@@ -287,7 +287,7 @@ public class AppSetCfg extends Activity {
                         hex = sb.toString();
                     }
                     valueTv.setText(hex.isEmpty() ? "无法获取" : "已复制到剪贴板");
-                    valueTv.setTextColor(getResources().getColor(hex.isEmpty() ? R.color.glass_accent_red : R.color.glass_accent_green));
+                    valueTv.setTextColor(getResources().getColor(hex.isEmpty() ? R.color.md_danger : R.color.md_success));
                     if (!hex.isEmpty()) {
                         android.content.ClipboardManager cm = (android.content.ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
                         cm.setPrimaryClip(android.content.ClipData.newPlainText("sig", hex));
@@ -320,7 +320,7 @@ public class AppSetCfg extends Activity {
         JSONArray arr = getMethodReturnConfig();
         boolean empty = arr == null || arr.isEmpty();
         probeValue.setText(empty ? "未配置" : ("已配置 " + arr.size() + " 个方法"));
-        probeValue.setTextColor(getResources().getColor(empty ? R.color.glass_text_tertiary : R.color.glass_accent_green));
+        probeValue.setTextColor(getResources().getColor(empty ? R.color.md_text_tertiary : R.color.md_success));
     }
 
     private JSONArray getMethodReturnConfig() {
@@ -343,15 +343,15 @@ public class AppSetCfg extends Activity {
 
         final EditText cls = new EditText(this);
         cls.setHint("全限定类名，如 com.example.Foo");
-        cls.setHintTextColor(getResources().getColor(R.color.glass_text_tertiary));
-        cls.setTextColor(getResources().getColor(R.color.glass_text_primary));
+        cls.setHintTextColor(getResources().getColor(R.color.md_text_tertiary));
+        cls.setTextColor(getResources().getColor(R.color.md_text_primary));
         cls.setTextSize(14);
         container.addView(cls);
 
         final EditText mth = new EditText(this);
         mth.setHint("方法名，如 getTime / isVip");
-        mth.setHintTextColor(getResources().getColor(R.color.glass_text_tertiary));
-        mth.setTextColor(getResources().getColor(R.color.glass_text_primary));
+        mth.setHintTextColor(getResources().getColor(R.color.md_text_tertiary));
+        mth.setTextColor(getResources().getColor(R.color.md_text_primary));
         mth.setTextSize(14);
         container.addView(mth);
 
@@ -359,12 +359,12 @@ public class AppSetCfg extends Activity {
         ops.setOrientation(LinearLayout.HORIZONTAL);
         TextView addBtn = new TextView(this);
         addBtn.setText("+ 添加");
-        addBtn.setTextColor(getResources().getColor(R.color.glass_accent_orange));
+        addBtn.setTextColor(getResources().getColor(R.color.md_primary));
         addBtn.setTextSize(15);
         addBtn.setPadding(0, dp(8), dp(24), dp(8));
         TextView clearBtn = new TextView(this);
         clearBtn.setText("清空");
-        clearBtn.setTextColor(getResources().getColor(R.color.glass_accent_red));
+        clearBtn.setTextColor(getResources().getColor(R.color.md_danger));
         clearBtn.setTextSize(15);
         clearBtn.setPadding(0, dp(8), 0, dp(8));
         ops.addView(addBtn);
@@ -373,7 +373,7 @@ public class AppSetCfg extends Activity {
 
         final TextView list = new TextView(this);
         list.setTextSize(13);
-        list.setTextColor(getResources().getColor(R.color.glass_text_secondary));
+        list.setTextColor(getResources().getColor(R.color.md_text_secondary));
         list.setText(formatProbeList(data));
         container.addView(list);
 

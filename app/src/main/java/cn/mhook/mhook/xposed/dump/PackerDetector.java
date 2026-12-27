@@ -85,6 +85,11 @@ public class PackerDetector {
      * 顺序=优先级：先精确特征，再通用特征（共性文件如 ijm_lib/ijiami.ajm 不做唯一判据）。
      */
     private static final Sig[] SIGS = {
+            // ===== 网易（放在最前：libnesec + com.netease.nis.wrapper 是强特征，
+            //        且很多 App 自带 libxgVipSecurity(腾讯推送) 会被误判成乐固）=====
+            new Sig("网易易盾高级(NIS)", 2, new String[]{"com.netease.nis.wrapper"}, new String[]{"libnesec"}, new String[]{"nedata.db"}, null),
+            new Sig("网易易盾普通版", 2, new String[]{"com.netease.android.protect"}, new String[]{"libunisec"}, new String[]{"_ntcfg_.data"}, null),
+
             // ===== 腾讯系 =====
             new Sig("腾讯乐固(VMP)", 4, null, new String[]{"libxgVipSecurity"}, null, null),
             new Sig("腾讯加固", 2, null, new String[]{"libshell-super", "libshellx", "libshell.so", "libtup", "libshel1x", "liblegudb", "libshella"},
@@ -93,13 +98,12 @@ public class PackerDetector {
             new Sig("腾讯御安全", 2, new String[]{"StubWrapperProxyApplication", "com.tencent.StubShell.TxAppEntry"}, new String[]{"libtosprotection", "libshell-super", "libshella", "libshellx"},
                     new String[]{"tosversion", "0OO00l111l1l", "0OO00oo11l1l"}, new String[]{"libtosprotection\\.(armeabi|armeabi-v7a|x86|arm64-v8a|x86_64)\\.so"}),
             new Sig("腾讯手游加固", 2, null, new String[]{"libtprt"}, null, null),
-            new Sig("腾讯Bugly", 2, null, new String[]{"libBugly"}, null, null),
+            // Bugly 是崩溃上报，非加固，移除该签名
+            // new Sig("腾讯Bugly", 2, null, new String[]{"libBugly"}, null, null),
 
             // ===== 顶象 / 网易 / 几维 =====
             new Sig("顶象加固", 3, new String[]{"com.security.shell"}, new String[]{"libapk0000", "libstub000", "libx3g", "libsys_misc"},
                     new String[]{"dsnapk0000.vd", "dsnstub000.vd", "csnb4adab14.data"}, null),
-            new Sig("网易易盾高级(VMP)", 4, new String[]{"com.netease.nis.wrapper"}, new String[]{"libnesec"}, new String[]{"nedata.db"}, null),
-            new Sig("网易易盾普通版", 2, new String[]{"com.netease.android.protect"}, new String[]{"libunisec"}, new String[]{"_ntcfg_.data"}, null),
             new Sig("几维安全", 3, new String[]{"com.kiwivm.security"},
                     new String[]{"libKwProtectSDK", "libkwsdataenc", "libkwscmm", "libkwsgmain", "libkwscr", "libkwslinker", "kdpdata", "libkdp", "libkadp", "libkiwi_dumper", "libkiwicrash", "libkwdataenc"},
                     new String[]{"dex.dat"}, null),
@@ -213,8 +217,8 @@ public class PackerDetector {
     private static final Object[][] JCLASS = {
             {"appguard.us", 2, "AppGuard$IOnLoadInformation", "Lcom/nhnent/appguard/AppGuard"},
             {"G-Presto加固", 2, "Lcom/bishopsoft/Presto", "Presto_Init", "ATG_H init"},
+            {"网易易盾高级(NIS)", 2, "com/netease/nis/wrapper", "nis.wrapper"},
             {"腾讯乐固(VMP)", 4, "com/tencent/StubShell", "TxAppEntry"},
-            {"网易易盾高级(VMP)", 4, "com/netease/nis/wrapper", "nis.wrapper"},
             {"顶象加固", 3, "com/security/shell", "dx.matrix", "DingXiang"},
             {"几维安全", 3, "com/kiwivm/security", "kwi.dumper", "kwsgmain"},
             {"爱加密", 2, "s.h.e.l.l", "ijiami", "com/secure/SignatureKiller"},

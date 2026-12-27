@@ -8,7 +8,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="6dp"
-        android:background="@drawable/bg_glass_card"
+        android:background="@drawable/md_card_bg"
         android:clickable="true"
         android:focusable="true"
         android:foreground="?android:attr/selectableItemBackground"
@@ -36,7 +36,7 @@
                     android:marqueeRepeatLimit="marquee_forever"
                     android:singleLine="true"
                     android:text="App"
-                    android:textColor="@color/glass_text_primary"
+                    android:textColor="@color/md_text_primary"
                     android:textSize="16sp"
                     android:textStyle="bold" />
 
@@ -47,7 +47,7 @@
                     android:layout_alignParentRight="true"
                     android:layout_centerVertical="true"
                     android:text="1.0"
-                    android:textColor="@color/glass_text_tertiary"
+                    android:textColor="@color/md_text_tertiary"
                     android:textSize="12sp" />
 
                 <ImageView
@@ -68,7 +68,7 @@
                 android:singleLine="true"
                 android:ellipsize="marquee"
                 android:marqueeRepeatLimit="marquee_forever"
-                android:textColor="@color/glass_text_secondary"
+                android:textColor="@color/md_text_secondary"
                 android:textSize="13sp" />
 
             <TextView
@@ -77,7 +77,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="right|center_vertical"
                 android:text="未设置"
-                android:textColor="@color/glass_accent_green"
+                android:textColor="@color/md_success"
                 android:textSize="12sp"
                 android:visibility="gone" />
         </LinearLayout>

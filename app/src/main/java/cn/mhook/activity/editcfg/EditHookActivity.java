@@ -165,10 +165,10 @@ public class EditHookActivity extends Activity {
     private void updateHookPlusUI() {
         if (hookPlusOn) {
             hookPlusValue.setText("已启用");
-            hookPlusValue.setTextColor(getResources().getColor(R.color.glass_accent_green));
+            hookPlusValue.setTextColor(getResources().getColor(R.color.md_success));
         } else {
             hookPlusValue.setText("未启用");
-            hookPlusValue.setTextColor(getResources().getColor(R.color.glass_text_secondary));
+            hookPlusValue.setTextColor(getResources().getColor(R.color.md_text_secondary));
         }
     }
 
@@ -321,7 +321,7 @@ public class EditHookActivity extends Activity {
     private View createHookItem() {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.VERTICAL);
-        row.setBackgroundResource(R.drawable.bg_glass_card);
+        row.setBackgroundResource(R.drawable.md_card_bg);
         int pad = dp(16);
         int innerPad = dp(12);
         row.setPadding(pad, innerPad, pad, innerPad);
@@ -338,14 +338,14 @@ public class EditHookActivity extends Activity {
 
         TextView title = new TextView(this);
         title.setId(R.id.hook_item_title);
-        title.setTextColor(getResources().getColor(R.color.glass_text_primary));
+        title.setTextColor(getResources().getColor(R.color.md_text_primary));
         title.setTextSize(14);
         title.setTypeface(title.getTypeface(), Typeface.BOLD);
         row.addView(title);
 
         TextView detail = new TextView(this);
         detail.setId(R.id.hook_item_detail);
-        detail.setTextColor(getResources().getColor(R.color.glass_text_secondary));
+        detail.setTextColor(getResources().getColor(R.color.md_text_secondary));
         detail.setTextSize(12);
         detail.setLineSpacing(dp(2), 1f);
         LinearLayout.LayoutParams dlp = new LinearLayout.LayoutParams(

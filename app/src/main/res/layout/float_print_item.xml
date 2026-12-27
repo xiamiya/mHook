@@ -27,7 +27,7 @@
             android:layout_height="wrap_content"
             android:layout_margin="3dp"
             android:fontFamily="monospace"
-            android:textColor="#CCFFFFFF"
+            android:textColor="@color/md_text_primary"
             android:textSize="11sp" />
     </LinearLayout>
 </FrameLayout>

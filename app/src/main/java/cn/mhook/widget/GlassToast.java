@@ -8,30 +8,31 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 /**
- * 玻璃拟态提示 Toast：暖米白圆角背景 + 主题色描边，替代 RxToast 蓝色样式。
+ * 统一提示 Toast：白底圆角卡片 + 类型色描边，与 App 的蓝白风格一致。
  */
 public final class GlassToast {
 
-    private static final int TEXT_COLOR = 0xFF2D2A26;
-    private static final int BG_COLOR = 0xFFF5F1E9;
+    private static final int TEXT_COLOR = 0xFF20242A;
+    private static final int BG_COLOR = 0xFFFFFFFF;
+    private static final int BORDER_COLOR = 0xFFE4E8ED;
 
     private GlassToast() {
     }
 
     public static void info(Context ctx, String msg) {
-        show(ctx, msg, 0xFFFF8A3C);
+        show(ctx, msg, 0xFF4C7591);
     }
 
     public static void success(Context ctx, String msg) {
-        show(ctx, msg, 0xFF16A34A);
+        show(ctx, msg, 0xFF2F9E5E);
     }
 
     public static void warning(Context ctx, String msg) {
-        show(ctx, msg, 0xFFEA580C);
+        show(ctx, msg, 0xFFC77A16);
     }
 
     public static void error(Context ctx, String msg) {
-        show(ctx, msg, 0xFFDC2626);
+        show(ctx, msg, 0xFFC0392B);
     }
 
     private static void show(Context ctx, String msg, int accent) {
@@ -43,14 +44,15 @@ public final class GlassToast {
 
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(BG_COLOR);
-        bg.setCornerRadius(dp * 14f);
-        bg.setStroke(dp, accent);
+        bg.setCornerRadius(dp * 10f);
+        bg.setStroke(dp, BORDER_COLOR);
 
         TextView tv = new TextView(c);
         tv.setText(msg);
         tv.setTextColor(TEXT_COLOR);
         tv.setTextSize(14);
-        tv.setPadding(dp * 16, dp * 10, dp * 16, dp * 10);
+        tv.setPadding(dp * 16, dp * 11, dp * 16, dp * 11);
+        tv.setShadowLayer(0, 0, 0, Color.TRANSPARENT);
         tv.setBackground(bg);
 
         Toast toast = new Toast(c);

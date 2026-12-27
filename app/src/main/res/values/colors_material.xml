@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 取自 Epic 3.4.6 (epic.studio.pro) 的真实卡片设计系统 -->
+    <color name="md_primary">#4C7591</color>
+    <color name="md_primary_dark">#3F6379</color>
+    <color name="md_primary_light">#5A84A0</color>
+
+    <color name="md_bg">#F4F6F8</color>
+    <color name="md_card">#FFFFFFFF</color>
+    <color name="md_divider">#E7EAF0</color>
+    <color name="md_line">#F0F3F5</color>
+    <color name="md_card_selected">#EAF3FF</color>
+
+    <color name="md_text_primary">#20242A</color>
+    <color name="md_text_secondary">#68717D</color>
+    <color name="md_text_tertiary">#9AA3AE</color>
+    <color name="md_section">#8A93A0</color>
+
+    <color name="md_success">#18864B</color>
+    <color name="md_success_bg">#E4F5EA</color>
+    <color name="md_warning">#C76A11</color>
+    <color name="md_warning_bg">#FFF1DD</color>
+    <color name="md_danger">#D13B45</color>
+    <color name="md_danger_bg">#FDE8EA</color>
+    <color name="md_muted">#5D6672</color>
+    <color name="md_muted_bg">#EEF0F3</color>
+    <color name="md_selection">#EAF3FF</color>
+
+    <color name="md_icon_tint">#5D6672</color>
+    <color name="md_row_ripple">#14000000</color>
+    <color name="md_scrim">#99000000</color>
+</resources>

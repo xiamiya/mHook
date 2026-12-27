@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="20dp"
+    android:paddingTop="8dp"
+    android:paddingRight="20dp"
+    android:paddingBottom="4dp">
+
+    <EditText
+        android:id="@+id/et_old"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:background="@drawable/md_card_bg"
+        android:hint="当前密码"
+        android:inputType="textPassword"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:singleLine="true"
+        android:textColor="@color/md_text_primary"
+        android:textColorHint="@color/md_text_tertiary"
+        android:textSize="14sp" />
+
+    <EditText
+        android:id="@+id/et_new"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/md_card_bg"
+        android:hint="新密码（至少 6 位）"
+        android:inputType="textPassword"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:singleLine="true"
+        android:textColor="@color/md_text_primary"
+        android:textColorHint="@color/md_text_tertiary"
+        android:textSize="14sp" />
+
+    <EditText
+        android:id="@+id/et_new2"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/md_card_bg"
+        android:hint="再次输入新密码"
+        android:inputType="textPassword"
+        android:paddingLeft="12dp"
+        android:paddingRight="12dp"
+        android:singleLine="true"
+        android:textColor="@color/md_text_primary"
+        android:textColorHint="@color/md_text_tertiary"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/tv_pwd_msg"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textColor="@color/md_danger"
+        android:textSize="12sp"
+        android:visibility="gone" />
+</LinearLayout>

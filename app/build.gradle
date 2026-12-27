@@ -1,37 +1,65 @@
 apply plugin: 'com.android.application'
+apply plugin: 'com.chaquo.python'
 apply plugin: 'kotlin-android'
+
+// 发布签名从仓库根目录的 keystore.properties 读取（该文件已被 .gitignore 忽略，不要提交）：
+//   storeFile=path/to/your.jks
+//   storePassword=...
+//   keyAlias=...
+//   keyPassword=...
+// 没有该文件时 release 不配置签名（产物未签名），可自行用 apksigner 签名。
+def keystorePropsFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
 
 android {
     namespace 'cn.mhook.mhook'
     compileSdk 36
     buildToolsVersion "36.1.0"
     defaultConfig {
-        applicationId "cn.mhook.mhook"
+        applicationId "xm.mhook.pro"
         minSdkVersion 24
         targetSdkVersion 34
         versionCode rootProject.ext.versionCode
         versionName rootProject.ext.versionName
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         ndk {
-            // 设置支持的SO库架构
+            // 所支持的SO库架构
             abiFilters "arm64-v8a", "armeabi-v7a", "x86", "x86_64"
+        }
+        python {
+            // 内嵌 Python：用于 360 脱壳的 zstd 解压（纯 Python zstandard）
+            pip {
+                install "zstandard"
+                options "--index-url", "https://chaquo.com/pypi-13.1"
+                options "--timeout", "20"
+                options "--retries", "2"
+            }
         }
     }
 
     signingConfigs {
-        mhookxiamiban {
-            storeFile file('../../key/mhookxiamiban.jks')
-            storePassword 'mhookxiamiban'
-            keyAlias 'mhookxiamiban'
-            keyPassword 'mhookxiamiban'
+        if (keystorePropsFile.exists()) {
+            release {
+                storeFile rootProject.file(keystoreProps.getProperty('storeFile'))
+                storePassword keystoreProps.getProperty('storePassword')
+                keyAlias keystoreProps.getProperty('keyAlias')
+                keyPassword keystoreProps.getProperty('keyPassword')
+            }
         }
     }
 
     buildTypes {
+        debug {
+        }
         release {
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            signingConfig signingConfigs.mhookxiamiban
+            if (keystorePropsFile.exists()) {
+                signingConfig signingConfigs.release
+            }
         }
     }
 
@@ -54,6 +82,12 @@ dependencies {
     implementation 'com.github.tamsiree.RxTool:RxUI:2.5.9'
     implementation 'com.github.tamsiree.RxTool:RxKit:2.5.9'
     implementation 'org.greenrobot:eventbus:3.2.0'
+    // Markdown：渲染用 Markwon（成熟第三方库），编辑期语法高亮用 markwon-editor
+    implementation 'io.noties.markwon:core:4.6.2'
+    implementation 'io.noties.markwon:ext-tables:4.6.2'
+    implementation 'io.noties.markwon:linkify:4.6.2'
+    implementation 'io.noties.markwon:image:4.6.2'
+    implementation 'io.noties.markwon:editor:4.6.2'
     implementation 'com.lxj:xpopup:1.8.13'
     implementation 'androidx.viewpager2:viewpager2:1.0.0'
     implementation 'com.github.CymChad:BaseRecyclerViewAdapterHelper:3.0.3'
@@ -64,10 +98,9 @@ dependencies {
     implementation 'com.github.princekin-f:EasyFloat:1.3.0'
     implementation "org.jetbrains.kotlin:kotlin-reflect:$kotlin_version"
     implementation project(path: ':library')
-    // Bugly 崩溃上报：本地 crashreport-4.1.9.3.aar（纯崩溃 SDK，自带 native 捕获）
-    implementation files('libs/crashreport-4.1.9.3.aar')
     implementation 'io.github.dreierf:material-intro-screen:0.0.6'
     implementation 'net.lingala.zip4j:zip4j:2.5.0'
+    implementation 'io.airlift:aircompressor:0.27'
     implementation 'com.github.didikee:AndroidDonate:0.1.0'
     implementation 'eu.darken.rxshell:core:1.0.9'
     implementation 'eu.darken.rxshell:root:1.0.9'

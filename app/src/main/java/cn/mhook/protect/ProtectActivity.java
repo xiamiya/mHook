@@ -103,8 +103,8 @@ public class ProtectActivity extends Activity {
         t.setText(text);
         t.setTextSize(16);
         t.setGravity(Gravity.CENTER);
-        t.setTextColor(getColor(accent ? R.color.glass_accent_orange : R.color.glass_text_primary));
-        t.setBackgroundResource(R.drawable.bg_glass_btn);
+        t.setTextColor(getColor(accent ? R.color.md_primary : R.color.md_text_primary));
+        t.setBackgroundResource(R.drawable.md_button_outline);
         t.setPadding(dp(14), 0, dp(14), 0);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(50));
@@ -118,7 +118,7 @@ public class ProtectActivity extends Activity {
         TextView t = new TextView(this);
         t.setText(text);
         t.setTextSize(12);
-        t.setTextColor(getColor(R.color.glass_text_tertiary));
+        t.setTextColor(getColor(R.color.md_text_tertiary));
         t.setPadding(dp(4), dp(20), dp(4), dp(2));
         return t;
     }
@@ -132,8 +132,8 @@ public class ProtectActivity extends Activity {
         t.setText(text);
         t.setTextSize(13);
         t.setGravity(Gravity.CENTER);
-        t.setTextColor(getColor(R.color.glass_text_secondary));
-        t.setBackgroundResource(R.drawable.bg_glass_card);
+        t.setTextColor(getColor(R.color.md_text_secondary));
+        t.setBackgroundResource(R.drawable.md_card_bg);
         t.setPadding(dp(16), dp(16), dp(16), dp(16));
         content.addView(t);
         return t;
@@ -145,7 +145,7 @@ public class ProtectActivity extends Activity {
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setPadding(dp(16), 0, dp(16), 0);
-        row.setBackgroundResource(R.drawable.bg_glass_btn);
+        row.setBackgroundResource(R.drawable.md_button_outline);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(50));
         lp.topMargin = dp(12);
@@ -154,7 +154,7 @@ public class ProtectActivity extends Activity {
         TextView t = new TextView(this);
         t.setText(title);
         t.setTextSize(15);
-        t.setTextColor(getColor(R.color.glass_text_primary));
+        t.setTextColor(getColor(R.color.md_text_primary));
         t.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         row.addView(t);
 
@@ -193,7 +193,7 @@ public class ProtectActivity extends Activity {
         Object[] tag = (Object[]) row.getTag();
         FrameLayout sw = (FrameLayout) tag[0];
         View knob = (View) tag[1];
-        sw.getBackground().setTint(on ? getColor(R.color.glass_accent_green) : 0x80B4AA9B);
+        sw.getBackground().setTint(on ? getColor(R.color.md_success) : 0x80B4AA9B);
         knob.animate().translationX(on ? dp(18) : 0).setDuration(150).start();
     }
 
@@ -207,7 +207,7 @@ public class ProtectActivity extends Activity {
         TextView l = new TextView(this);
         l.setText(c.title);
         l.setTextSize(12);
-        l.setTextColor(getColor(R.color.glass_text_secondary));
+        l.setTextColor(getColor(R.color.md_text_secondary));
         l.setLayoutParams(new LinearLayout.LayoutParams(dp(76), ViewGroup.LayoutParams.WRAP_CONTENT));
         wrap.addView(l);
 
@@ -234,7 +234,7 @@ public class ProtectActivity extends Activity {
         t.setText(text);
         t.setTextSize(14);
         t.setGravity(Gravity.CENTER);
-        t.setBackgroundResource(R.drawable.bg_glass_btn);
+        t.setBackgroundResource(R.drawable.md_button_outline);
         t.setPadding(dp(10), dp(12), dp(10), dp(12));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1);
         lp.leftMargin = dp(8);
@@ -246,7 +246,7 @@ public class ProtectActivity extends Activity {
         for (Map.Entry<String, View> e : map.entrySet()) {
             TextView t = (TextView) e.getValue();
             boolean on = e.getKey().equals(val);
-            t.setTextColor(getColor(on ? R.color.glass_accent_orange : R.color.glass_text_primary));
+            t.setTextColor(getColor(on ? R.color.md_primary : R.color.md_text_primary));
             t.getBackground().setTint(on ? 0x14EA580C : Color.TRANSPARENT);
         }
     }
@@ -260,7 +260,7 @@ public class ProtectActivity extends Activity {
         TextView l = new TextView(this);
         l.setText(t.title);
         l.setTextSize(12);
-        l.setTextColor(getColor(R.color.glass_text_secondary));
+        l.setTextColor(getColor(R.color.md_text_secondary));
         l.setLayoutParams(new LinearLayout.LayoutParams(dp(76), ViewGroup.LayoutParams.WRAP_CONTENT));
         wrap.addView(l);
 
@@ -268,9 +268,9 @@ public class ProtectActivity extends Activity {
         et.setHint(t.hint);
         et.setTextSize(13);
         et.setSingleLine(true);
-        et.setTextColor(getColor(R.color.glass_text_primary));
-        et.setHintTextColor(getColor(R.color.glass_text_tertiary));
-        et.setBackgroundResource(R.drawable.bg_input_glass);
+        et.setTextColor(getColor(R.color.md_text_primary));
+        et.setHintTextColor(getColor(R.color.md_text_tertiary));
+        et.setBackgroundResource(R.drawable.md_card_bg);
         et.setPadding(dp(14), 0, dp(14), 0);
         et.setLayoutParams(new LinearLayout.LayoutParams(0, dp(46), 1));
         editViews.put(t.key, et);
@@ -306,8 +306,8 @@ public class ProtectActivity extends Activity {
         content.addView(tierRow);
         tierNote = new TextView(this);
         tierNote.setTextSize(12);
-        tierNote.setTextColor(getColor(R.color.glass_text_secondary));
-        tierNote.setBackgroundResource(R.drawable.bg_glass_card);
+        tierNote.setTextColor(getColor(R.color.md_text_secondary));
+        tierNote.setBackgroundResource(R.drawable.md_card_bg);
         tierNote.setPadding(dp(14), dp(12), dp(14), dp(12));
         LinearLayout.LayoutParams nlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -364,8 +364,8 @@ public class ProtectActivity extends Activity {
 
         log = new TextView(this);
         log.setTextSize(12);
-        log.setTextColor(getColor(R.color.glass_text_primary));
-        log.setBackgroundResource(R.drawable.bg_glass_card);
+        log.setTextColor(getColor(R.color.md_text_primary));
+        log.setBackgroundResource(R.drawable.md_card_bg);
         log.setPadding(dp(12), dp(12), dp(12), dp(12));
         log.setText("就绪\n");
         LinearLayout.LayoutParams llp = new LinearLayout.LayoutParams(
@@ -386,16 +386,16 @@ public class ProtectActivity extends Activity {
         TextView l = new TextView(this);
         l.setText(title);
         l.setTextSize(12);
-        l.setTextColor(getColor(R.color.glass_text_secondary));
+        l.setTextColor(getColor(R.color.md_text_secondary));
         l.setLayoutParams(new LinearLayout.LayoutParams(dp(76), ViewGroup.LayoutParams.WRAP_CONTENT));
         wrap.addView(l);
         EditText et = new EditText(this);
         et.setHint(hint);
         et.setTextSize(13);
         et.setSingleLine(true);
-        et.setHintTextColor(getColor(R.color.glass_text_tertiary));
-        et.setTextColor(getColor(R.color.glass_text_primary));
-        et.setBackgroundResource(R.drawable.bg_input_glass);
+        et.setHintTextColor(getColor(R.color.md_text_tertiary));
+        et.setTextColor(getColor(R.color.md_text_primary));
+        et.setBackgroundResource(R.drawable.md_card_bg);
         et.setPadding(dp(14), 0, dp(14), 0);
         et.setLayoutParams(new LinearLayout.LayoutParams(0, dp(46), 1));
         wrap.addView(et);
@@ -414,7 +414,7 @@ public class ProtectActivity extends Activity {
             for (int i = 0; i < tierRow.getChildCount(); i++) {
                 TextView btn = (TextView) tierRow.getChildAt(i);
                 boolean on = ((Integer) btn.getTag()) == cfg.tier;
-                btn.setTextColor(getColor(on ? R.color.glass_accent_orange : R.color.glass_text_primary));
+                btn.setTextColor(getColor(on ? R.color.md_primary : R.color.md_text_primary));
                 btn.getBackground().setTint(on ? 0x14EA580C : Color.TRANSPARENT);
             }
         }
@@ -436,7 +436,7 @@ public class ProtectActivity extends Activity {
             for (int i = 0; i < sigRow.getChildCount(); i++) {
                 TextView btn = (TextView) sigRow.getChildAt(i);
                 boolean on = ((Integer) btn.getTag()) == cfg.sign.mode;
-                btn.setTextColor(getColor(on ? R.color.glass_accent_orange : R.color.glass_text_primary));
+                btn.setTextColor(getColor(on ? R.color.md_primary : R.color.md_text_primary));
                 btn.getBackground().setTint(on ? 0x14EA580C : Color.TRANSPARENT);
             }
         }

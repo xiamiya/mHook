@@ -20,7 +20,7 @@ public class jsonUtils {
             public void run(){
               RxAppTool.getAllAppsInfo(context);
                if(jsonCfg.getAllCfg().isEmpty()){
-                   for (File file:RxFileTool.listFilesInDir(jsonDir,false)){
+                   for (File file:cn.mhook.mData.listDir(jsonDir)){
                        if (RxFileTool.isFileExists(file.getPath()+"/jsonCfg")){
                            Log.i("test---",file.getPath());
                            RxFileTool.delAllFile(file.getPath()+"/jsonCfg");

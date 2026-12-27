@@ -26,7 +26,8 @@
         android:allowBackup="true"
         android:extractNativeLibs="true"
         android:hardwareAccelerated="true"
-        android:icon="@drawable/applogo2"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
         android:largeHeap="true"
         android:networkSecurityConfig="@xml/network_security_config"
@@ -54,21 +55,24 @@
             <meta-data android:name="android.accessibilityservice" android:resource="@xml/accessibility_assist" />
         </service>
 
-    <activity android:name="cn.mhook.license.LicenseActivity" android:theme="@style/Theme.MHookGlass" />
         <activity
             android:name="cn.mhook.activity.MainActivity"
             android:configChanges="uiMode"
             android:exported="true"
-            android:theme="@style/Theme.MHookGlass">
+            android:theme="@style/Theme.MHookConsole">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-        <activity android:name="cn.mhook.activity.selectapp.SelectActivity" android:theme="@style/Theme.MHookGlass" />
+        <activity android:name="cn.mhook.activity.selectapp.SelectActivity" android:theme="@style/Theme.MHookConsole" />
         <activity android:name="cn.mhook.activity.mkfix.MKFixActivity" android:theme="@style/Theme.MHookGlass" />
-        <activity android:name="cn.mhook.activity.DeShellActivity" android:theme="@style/Theme.MHookGlass" />
+        <activity android:name="cn.mhook.activity.ScriptAnalyzeActivity" android:theme="@style/Theme.MHookGlass" />
+        <activity android:name="cn.mhook.rpgmv.RpgmvActivity" android:theme="@style/Theme.MHookGlass" />
+        <activity android:name="cn.mhook.activity.HexEditorActivity" android:theme="@style/Theme.MHookGlass" />
+        <activity android:name="cn.mhook.activity.TextEditorActivity" android:theme="@style/Theme.MHookGlass"
+            android:windowSoftInputMode="adjustResize" />
         <activity android:name="cn.mhook.protect.ProtectActivity" android:theme="@style/Theme.MHookGlass" />
         <activity android:name="cn.mhook.activity.IoConfigActivity" android:theme="@style/Theme.MHookGlass" />
         <activity android:name="cn.mhook.activity.dump.DumpActivity" android:theme="@style/Theme.MHookGlass" />
@@ -85,14 +89,21 @@
         <activity android:name="cn.mhook.activity.debug.BreakpointActivity" android:theme="@style/Theme.MHookGlass" />
         <activity android:name="cn.mhook.activity.debug.FridaAiActivity" android:theme="@style/Theme.MHookGlass" />
         <activity android:name="cn.mhook.activity.xp.XpModuleAiActivity" android:theme="@style/Theme.MHookGlass" />
+        <activity
+            android:name="cn.mhook.tools.wxmd.WeChatToMdActivity"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden"
+            android:exported="false"
+            android:label="公众号转 Markdown"
+            android:theme="@style/Theme.MHookGlass"
+            android:windowSoftInputMode="adjustResize|stateHidden" />
 
         <provider
             android:name=".contentprovider.SuperContentProvider"
-            android:authorities="mHookData"
+            android:authorities="${applicationId}.mHookData"
             android:exported="true" />
         <provider
-            android:name=".BuglyFileProvider"
-            android:authorities="cn.mhook.mhook.fileProvider"
+            android:name=".AppFileProvider"
+            android:authorities="${applicationId}.fileProvider"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data

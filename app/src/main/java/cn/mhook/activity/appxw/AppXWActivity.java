@@ -145,14 +145,19 @@ public class AppXWActivity extends Activity {
                 if (datas.size() > 0) {
                     datas.clear();
                 }
-                java.util.List<File> fileList = RxFileTool.listFilesInDir(mDir, false);
+                java.util.List<File> fileList = cn.mhook.mData.listDir(mDir);
                 if (fileList != null) {
                     for (File file : fileList) {
                         String filePath = file.getPath();
                         if (RxFileTool.fileExists(filePath + "/Setting.json")) {
                             String pkg = file.getName();
-                            if (pkg.contains(query) || RxAppTool.getAppName(AppXWActivity.this, pkg).contains(query)) {
-                                datas.add(new SelectAppItem(pkg, RxAppTool.getAppVersionName(AppXWActivity.this, pkg), RxAppTool.getAppName(AppXWActivity.this, pkg), false));
+                            // 已卸载/改名/残留的包名查不到应用名（返回 null），不能直接 .contains 否则后台线程 NPE 导致闪退
+                            String appName = RxAppTool.getAppName(AppXWActivity.this, pkg);
+                            if (appName == null) {
+                                appName = pkg;
+                            }
+                            if (pkg.contains(query) || appName.contains(query)) {
+                                datas.add(new SelectAppItem(pkg, RxAppTool.getAppVersionName(AppXWActivity.this, pkg), appName, false));
                             }
                         }
                     }

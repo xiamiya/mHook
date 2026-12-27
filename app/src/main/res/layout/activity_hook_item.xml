@@ -8,7 +8,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="6dp"
-        android:background="@drawable/bg_glass_card"
+        android:background="@drawable/md_card_bg"
         android:clickable="true"
         android:focusable="true"
         android:foreground="?android:attr/selectableItemBackground"
@@ -41,7 +41,7 @@
                 android:ellipsize="marquee"
                 android:marqueeRepeatLimit="marquee_forever"
                 android:text="SuperHook"
-                android:textColor="@color/glass_text_primary"
+                android:textColor="@color/md_text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
@@ -54,7 +54,7 @@
                 android:singleLine="true"
                 android:marqueeRepeatLimit="marquee_forever"
                 android:text="1.4"
-                android:textColor="@color/glass_text_tertiary"
+                android:textColor="@color/md_text_tertiary"
                 android:textSize="13sp" />
 
             <FrameLayout
@@ -63,7 +63,7 @@
                 android:layout_height="wrap_content"
                 android:layout_alignBottom="@id/ver"
                 android:layout_alignParentRight="true"
-                android:background="@drawable/bg_glass_pill"
+                android:background="@drawable/md_badge_bg"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center"
@@ -79,7 +79,7 @@
                     android:layout_marginLeft="4dp"
                     android:layout_marginRight="4dp"
                     android:text="已启用"
-                    android:textColor="@color/glass_accent_green"
+                    android:textColor="@color/md_success"
                     android:textSize="12sp"
                     android:textStyle="bold" />
             </FrameLayout>
@@ -92,7 +92,7 @@
                 android:layout_marginTop="4dp"
                 android:layout_toRightOf="@id/selectBox"
                 android:text="cn.superhook.app"
-                android:textColor="@color/glass_text_secondary"
+                android:textColor="@color/md_text_secondary"
                 android:textSize="13sp" />
 
             <TextView
@@ -103,7 +103,7 @@
                 android:layout_marginTop="3dp"
                 android:layout_toRightOf="@id/selectBox"
                 android:text="去除更新提示,解锁会员功能"
-                android:textColor="@color/glass_text_secondary"
+                android:textColor="@color/md_text_secondary"
                 android:textSize="13sp" />
 
             <TextView
@@ -114,7 +114,7 @@
                 android:layout_below="@id/author"
                 android:layout_marginTop="3dp"
                 android:text="2019-12-12 12:21:21"
-                android:textColor="@color/glass_text_tertiary"
+                android:textColor="@color/md_text_tertiary"
                 android:textSize="11sp" />
 
             <TextView
@@ -125,7 +125,7 @@
                 android:layout_below="@id/detail"
                 android:layout_marginTop="3dp"
                 android:text="MT-咸鱼"
-                android:textColor="@color/glass_text_tertiary"
+                android:textColor="@color/md_text_tertiary"
                 android:textSize="11sp" />
 
             <LinearLayout
@@ -135,7 +135,7 @@
                 android:layout_alignBottom="@id/time"
                 android:layout_alignParentLeft="true"
                 android:layout_marginTop="3dp"
-                android:background="@drawable/bg_glass_pill"
+                android:background="@drawable/md_badge_bg"
                 android:gravity="center"
                 android:orientation="vertical"
                 android:visibility="gone">
@@ -147,7 +147,7 @@
                     android:layout_marginLeft="4dp"
                     android:layout_marginRight="4dp"
                     android:text="网络导入"
-                    android:textColor="@color/glass_accent_violet"
+                    android:textColor="@color/md_primary"
                     android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -161,7 +161,7 @@
                 android:layout_marginLeft="5dp"
                 android:layout_marginTop="3dp"
                 android:layout_toRightOf="@+id/num_backgroud"
-                android:background="@drawable/bg_glass_pill"
+                android:background="@drawable/md_badge_bg"
                 android:gravity="center"
                 android:orientation="vertical">
 
@@ -172,7 +172,7 @@
                     android:layout_marginLeft="4dp"
                     android:layout_marginRight="4dp"
                     android:text=" 1 "
-                    android:textColor="@color/glass_accent_red"
+                    android:textColor="@color/md_danger"
                     android:textSize="12sp"
                     android:textStyle="bold" />
             </LinearLayout>

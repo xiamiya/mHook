@@ -107,12 +107,12 @@ public class GlassListAdapter extends BaseQuickAdapter<GlassItem, BaseViewHolder
         }
         float travel = 20 * getContext().getResources().getDisplayMetrics().density;
         if (toggleOn) {
-            toggle.getBackground().setTint(ContextCompat.getColor(getContext(), R.color.glass_accent_green));
+            toggle.getBackground().setTint(ContextCompat.getColor(getContext(), R.color.md_success));
             if (knob != null) {
                 knob.animate().translationX(travel).setDuration(200).start();
             }
         } else {
-            toggle.getBackground().setTint(0x80B4AA9B);
+            toggle.getBackground().setTint(0x80B0B7C3);
             if (knob != null) {
                 knob.animate().translationX(0f).setDuration(200).start();
             }

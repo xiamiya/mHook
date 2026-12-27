@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_home_gradient"
+    android:background="@color/md_bg"
     android:orientation="vertical">
 
     <LinearLayout
@@ -24,14 +24,14 @@
             android:foreground="?android:attr/selectableItemBackgroundBorderless"
             android:padding="8dp"
             android:src="@drawable/ic_back"
-            android:tint="@color/glass_text_primary" />
+            android:tint="@color/md_text_primary" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginLeft="8dp"
             android:text="Native 调试"
-            android:textColor="@color/glass_text_primary"
+            android:textColor="@color/md_text_primary"
             android:textSize="20sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -53,7 +53,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:background="@drawable/bg_glass_card"
+                android:background="@drawable/md_card_bg"
                 android:padding="14dp">
 
                 <LinearLayout
@@ -65,7 +65,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="目标应用"
-                        android:textColor="@color/glass_text_secondary"
+                        android:textColor="@color/md_text_secondary"
                         android:textSize="12sp" />
 
                     <TextView
@@ -74,7 +74,7 @@
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
                         android:maxLines="1"
-                        android:textColor="@color/glass_accent_cyan"
+                        android:textColor="@color/md_primary"
                         android:textSize="15sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -84,7 +84,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:background="@drawable/bg_glass_card"
+                android:background="@drawable/md_card_bg"
                 android:paddingLeft="16dp"
                 android:paddingRight="16dp">
 
@@ -99,7 +99,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Native 工具"
-                        android:textColor="@color/glass_text_primary"
+                        android:textColor="@color/md_text_primary"
                         android:textSize="14sp"
                         android:textStyle="bold" />
 
@@ -108,7 +108,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:text="选操作自动生成脚本，可编辑后注入"
-                        android:textColor="@color/glass_text_tertiary"
+                        android:textColor="@color/md_text_tertiary"
                         android:textSize="11sp" />
 
                     <EditText
@@ -119,8 +119,8 @@
                         android:background="@android:color/transparent"
                         android:hint="模块名，如 libc.so"
                         android:inputType="text"
-                        android:textColor="@color/glass_text_primary"
-                        android:textColorHint="@color/glass_text_tertiary"
+                        android:textColor="@color/md_text_primary"
+                        android:textColorHint="@color/md_text_tertiary"
                         android:textSize="14sp" />
 
                     <EditText
@@ -130,8 +130,8 @@
                         android:background="@android:color/transparent"
                         android:hint="符号名，或偏移 0x1a2b0"
                         android:inputType="text"
-                        android:textColor="@color/glass_text_primary"
-                        android:textColorHint="@color/glass_text_tertiary"
+                        android:textColor="@color/md_text_primary"
+                        android:textColorHint="@color/md_text_tertiary"
                         android:textSize="14sp" />
 
                     <EditText
@@ -141,8 +141,8 @@
                         android:background="@android:color/transparent"
                         android:hint="内存搜索关键字（字符串）"
                         android:inputType="text"
-                        android:textColor="@color/glass_text_primary"
-                        android:textColorHint="@color/glass_text_tertiary"
+                        android:textColor="@color/md_text_primary"
+                        android:textColorHint="@color/md_text_tertiary"
                         android:textSize="14sp" />
 
                     <EditText
@@ -152,8 +152,8 @@
                         android:background="@android:color/transparent"
                         android:hint="Dump 长度，如 0x1000"
                         android:inputType="text"
-                        android:textColor="@color/glass_text_primary"
-                        android:textColorHint="@color/glass_text_tertiary"
+                        android:textColor="@color/md_text_primary"
+                        android:textColorHint="@color/md_text_tertiary"
                         android:textSize="14sp" />
 
                     <LinearLayout
@@ -168,12 +168,12 @@
                             android:layout_height="40dp"
                             android:layout_weight="1"
                             android:layout_marginRight="4dp"
-                            android:background="@drawable/bg_glass_btn"
+                            android:background="@drawable/md_button_outline"
                             android:clickable="true"
                             android:focusable="true"
                             android:gravity="center"
                             android:text="列出模块"
-                            android:textColor="@color/glass_accent_cyan"
+                            android:textColor="@color/md_primary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
 
@@ -183,12 +183,12 @@
                             android:layout_height="40dp"
                             android:layout_weight="1"
                             android:layout_marginLeft="4dp"
-                            android:background="@drawable/bg_glass_btn"
+                            android:background="@drawable/md_button_outline"
                             android:clickable="true"
                             android:focusable="true"
                             android:gravity="center"
                             android:text="导出符号"
-                            android:textColor="@color/glass_accent_cyan"
+                            android:textColor="@color/md_primary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -205,12 +205,12 @@
                             android:layout_height="40dp"
                             android:layout_weight="1"
                             android:layout_marginRight="4dp"
-                            android:background="@drawable/bg_glass_btn"
+                            android:background="@drawable/md_button_outline"
                             android:clickable="true"
                             android:focusable="true"
                             android:gravity="center"
                             android:text="Hook 符号"
-                            android:textColor="@color/glass_accent_green"
+                            android:textColor="@color/md_primary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
 
@@ -220,12 +220,12 @@
                             android:layout_height="40dp"
                             android:layout_weight="1"
                             android:layout_marginLeft="4dp"
-                            android:background="@drawable/bg_glass_btn"
+                            android:background="@drawable/md_button_outline"
                             android:clickable="true"
                             android:focusable="true"
                             android:gravity="center"
                             android:text="Hook 偏移"
-                            android:textColor="@color/glass_accent_green"
+                            android:textColor="@color/md_primary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -248,12 +248,12 @@
                             android:layout_height="40dp"
                             android:layout_weight="1"
                             android:layout_marginRight="4dp"
-                            android:background="@drawable/bg_glass_btn"
+                            android:background="@drawable/md_button_outline"
                             android:clickable="true"
                             android:focusable="true"
                             android:gravity="center"
                             android:text="Hex 查看"
-                            android:textColor="@color/glass_accent_cyan"
+                            android:textColor="@color/md_primary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
 
@@ -264,12 +264,12 @@
                             android:layout_weight="1"
                             android:layout_marginLeft="4dp"
                             android:layout_marginRight="4dp"
-                            android:background="@drawable/bg_glass_btn"
+                            android:background="@drawable/md_button_outline"
                             android:clickable="true"
                             android:focusable="true"
                             android:gravity="center"
                             android:text="导出JSON"
-                            android:textColor="@color/glass_accent_green"
+                            android:textColor="@color/md_primary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
 
@@ -279,12 +279,12 @@
                             android:layout_height="40dp"
                             android:layout_weight="1"
                             android:layout_marginLeft="4dp"
-                            android:background="@drawable/bg_glass_btn"
+                            android:background="@drawable/md_button_outline"
                             android:clickable="true"
                             android:focusable="true"
                             android:gravity="center"
                             android:text="内存对比"
-                            android:textColor="@color/glass_accent_orange"
+                            android:textColor="@color/md_primary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -294,12 +294,12 @@
                         android:layout_width="match_parent"
                         android:layout_height="40dp"
                         android:layout_marginTop="6dp"
-                        android:background="@drawable/bg_glass_btn"
+                        android:background="@drawable/md_button_outline"
                         android:clickable="true"
                         android:focusable="true"
                         android:gravity="center"
                         android:text="BL/BR 调用捕获（Stalker trace 模块+符号）"
-                        android:textColor="@color/glass_accent_orange"
+                        android:textColor="@color/md_primary"
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
@@ -309,12 +309,12 @@
                             android:layout_height="40dp"
                             android:layout_weight="1"
                             android:layout_marginRight="4dp"
-                            android:background="@drawable/bg_glass_btn"
+                            android:background="@drawable/md_button_outline"
                             android:clickable="true"
                             android:focusable="true"
                             android:gravity="center"
                             android:text="内存搜索"
-                            android:textColor="@color/glass_accent_cyan"
+                            android:textColor="@color/md_primary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
 
@@ -324,12 +324,12 @@
                             android:layout_height="40dp"
                             android:layout_weight="1"
                             android:layout_marginLeft="4dp"
-                            android:background="@drawable/bg_glass_btn"
+                            android:background="@drawable/md_button_outline"
                             android:clickable="true"
                             android:focusable="true"
                             android:gravity="center"
                             android:text="反调试绕过"
-                            android:textColor="@color/glass_accent_red"
+                            android:textColor="@color/md_primary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -346,12 +346,12 @@
                             android:layout_height="40dp"
                             android:layout_weight="1"
                             android:layout_marginRight="4dp"
-                            android:background="@drawable/bg_glass_btn"
+                            android:background="@drawable/md_button_outline"
                             android:clickable="true"
                             android:focusable="true"
                             android:gravity="center"
                             android:text="Dump 内存"
-                            android:textColor="@color/glass_accent_orange"
+                            android:textColor="@color/md_primary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
 
@@ -362,12 +362,12 @@
                             android:layout_weight="1"
                             android:layout_marginLeft="4dp"
                             android:layout_marginRight="4dp"
-                            android:background="@drawable/bg_glass_btn"
+                            android:background="@drawable/md_button_outline"
                             android:clickable="true"
                             android:focusable="true"
                             android:gravity="center"
                             android:text="写入内存"
-                            android:textColor="@color/glass_accent_red"
+                            android:textColor="@color/md_primary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
 
@@ -377,12 +377,12 @@
                             android:layout_height="40dp"
                             android:layout_weight="1"
                             android:layout_marginLeft="4dp"
-                            android:background="@drawable/bg_glass_btn"
+                            android:background="@drawable/md_button_outline"
                             android:clickable="true"
                             android:focusable="true"
                             android:gravity="center"
                             android:text="导出Dump"
-                            android:textColor="@color/glass_accent_green"
+                            android:textColor="@color/md_primary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -399,12 +399,12 @@
                             android:layout_height="40dp"
                             android:layout_weight="1"
                             android:layout_marginRight="4dp"
-                            android:background="@drawable/bg_glass_btn"
+                            android:background="@drawable/md_button_outline"
                             android:clickable="true"
                             android:focusable="true"
                             android:gravity="center"
                             android:text="开启JDWP"
-                            android:textColor="@color/glass_accent_cyan"
+                            android:textColor="@color/md_primary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
 
@@ -414,12 +414,12 @@
                             android:layout_height="40dp"
                             android:layout_weight="1"
                             android:layout_marginLeft="4dp"
-                            android:background="@drawable/bg_glass_btn"
+                            android:background="@drawable/md_button_outline"
                             android:clickable="true"
                             android:focusable="true"
                             android:gravity="center"
                             android:text="关闭JDWP"
-                            android:textColor="@color/glass_text_secondary"
+                            android:textColor="@color/md_primary"
                             android:textSize="12sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -429,12 +429,12 @@
                         android:layout_width="match_parent"
                         android:layout_height="42dp"
                         android:layout_marginTop="6dp"
-                        android:background="@drawable/bg_glass_btn"
+                        android:background="@drawable/md_button_outline"
                         android:clickable="true"
                         android:focusable="true"
                         android:gravity="center"
                         android:text="一键动态分析导出DEX（自动重启App + 打包zip）"
-                        android:textColor="@color/glass_accent_green"
+                        android:textColor="@color/md_primary"
                         android:textSize="12sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -446,7 +446,7 @@
                 android:layout_marginTop="18dp"
                 android:layout_marginBottom="8dp"
                 android:text="脚本（可编辑后注入）"
-                android:textColor="@color/glass_text_secondary"
+                android:textColor="@color/md_text_secondary"
                 android:textSize="12sp" />
 
             <LinearLayout
@@ -460,14 +460,14 @@
                     android:id="@+id/btn_import_script"
                     android:layout_width="wrap_content"
                     android:layout_height="30dp"
-                    android:background="@drawable/bg_glass_btn"
+                    android:background="@drawable/md_button_outline"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
                     android:paddingLeft="14dp"
                     android:paddingRight="14dp"
                     android:text="导入文件"
-                    android:textColor="@color/glass_accent_green"
+                    android:textColor="@color/md_primary"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
@@ -476,14 +476,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="30dp"
                     android:layout_marginLeft="8dp"
-                    android:background="@drawable/bg_glass_btn"
+                    android:background="@drawable/md_button_outline"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
                     android:paddingLeft="14dp"
                     android:paddingRight="14dp"
                     android:text="粘贴脚本"
-                    android:textColor="@color/glass_accent_cyan"
+                    android:textColor="@color/md_primary"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
@@ -492,14 +492,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="30dp"
                     android:layout_marginLeft="8dp"
-                    android:background="@drawable/bg_glass_btn"
+                    android:background="@drawable/md_button_outline"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
                     android:paddingLeft="14dp"
                     android:paddingRight="14dp"
                     android:text="清空"
-                    android:textColor="@color/glass_accent_red"
+                    android:textColor="@color/md_primary"
                     android:textSize="12sp"
                     android:textStyle="bold" />
 
@@ -511,7 +511,7 @@
                     android:layout_marginLeft="10dp"
                     android:gravity="right|center_vertical"
                     android:text="0 字符"
-                    android:textColor="@color/glass_text_secondary"
+                    android:textColor="@color/md_text_secondary"
                     android:textSize="11sp" />
             </LinearLayout>
 
@@ -519,12 +519,12 @@
                 android:id="@+id/et_script"
                 android:layout_width="match_parent"
                 android:layout_height="240dp"
-                android:background="@drawable/bg_glass_card"
+                android:background="@drawable/md_card_bg"
                 android:gravity="top|start"
                 android:inputType="textMultiLine"
                 android:padding="12dp"
                 android:scrollbars="vertical"
-                android:textColor="@color/glass_text_primary"
+                android:textColor="@color/md_text_primary"
                 android:textSize="11sp"
                 android:typeface="monospace" />
 
@@ -540,12 +540,12 @@
                     android:layout_height="44dp"
                     android:layout_weight="1"
                     android:layout_marginRight="4dp"
-                    android:background="@drawable/bg_glass_btn"
+                    android:background="@drawable/md_button_outline"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
                     android:text="注入并运行"
-                    android:textColor="@color/glass_accent_green"
+                    android:textColor="@color/md_primary"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
@@ -556,12 +556,12 @@
                     android:layout_weight="1"
                     android:layout_marginLeft="4dp"
                     android:layout_marginRight="4dp"
-                    android:background="@drawable/bg_glass_btn"
+                    android:background="@drawable/md_button_outline"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
                     android:text="取消注入"
-                    android:textColor="@color/glass_accent_red"
+                    android:textColor="@color/md_primary"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
@@ -571,12 +571,12 @@
                     android:layout_height="44dp"
                     android:layout_weight="1"
                     android:layout_marginLeft="4dp"
-                    android:background="@drawable/bg_glass_btn"
+                    android:background="@drawable/md_button_outline"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
                     android:text="刷新输出"
-                    android:textColor="@color/glass_accent_cyan"
+                    android:textColor="@color/md_primary"
                     android:textSize="13sp"
                     android:textStyle="bold" />
             </LinearLayout>
@@ -586,12 +586,12 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="18dp"
-                android:background="@drawable/bg_glass_btn"
+                android:background="@drawable/md_button_outline"
                 android:hint="输出过滤（关键字，留空显示全部）"
                 android:inputType="text"
                 android:padding="10dp"
-                android:textColor="@color/glass_text_primary"
-                android:textColorHint="@color/glass_text_tertiary"
+                android:textColor="@color/md_text_primary"
+                android:textColorHint="@color/md_text_tertiary"
                 android:textSize="13sp" />
 
             <LinearLayout
@@ -606,12 +606,12 @@
                     android:layout_height="34dp"
                     android:layout_weight="1"
                     android:layout_marginRight="3dp"
-                    android:background="@drawable/bg_glass_btn"
+                    android:background="@drawable/md_button_outline"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
                     android:text="全部"
-                    android:textColor="@color/glass_accent_cyan"
+                    android:textColor="@color/md_primary"
                     android:textSize="12sp" />
 
                 <TextView
@@ -621,12 +621,12 @@
                     android:layout_weight="1"
                     android:layout_marginLeft="3dp"
                     android:layout_marginRight="3dp"
-                    android:background="@drawable/bg_glass_btn"
+                    android:background="@drawable/md_button_outline"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
                     android:text="调用"
-                    android:textColor="@color/glass_text_secondary"
+                    android:textColor="@color/md_primary"
                     android:textSize="12sp" />
 
                 <TextView
@@ -636,12 +636,12 @@
                     android:layout_weight="1"
                     android:layout_marginLeft="3dp"
                     android:layout_marginRight="3dp"
-                    android:background="@drawable/bg_glass_btn"
+                    android:background="@drawable/md_button_outline"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
                     android:text="返回"
-                    android:textColor="@color/glass_text_secondary"
+                    android:textColor="@color/md_primary"
                     android:textSize="12sp" />
 
                 <TextView
@@ -650,12 +650,12 @@
                     android:layout_height="34dp"
                     android:layout_weight="1"
                     android:layout_marginLeft="3dp"
-                    android:background="@drawable/bg_glass_btn"
+                    android:background="@drawable/md_button_outline"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
                     android:text="错误"
-                    android:textColor="@color/glass_text_secondary"
+                    android:textColor="@color/md_primary"
                     android:textSize="12sp" />
             </LinearLayout>
 
@@ -665,21 +665,21 @@
                 android:layout_marginTop="8dp"
                 android:layout_marginBottom="8dp"
                 android:text="输出"
-                android:textColor="@color/glass_text_secondary"
+                android:textColor="@color/md_text_secondary"
                 android:textSize="12sp" />
 
             <ScrollView
                 android:id="@+id/scroll_out"
                 android:layout_width="match_parent"
                 android:layout_height="240dp"
-                android:background="@drawable/bg_glass_card"
+                android:background="@drawable/md_card_bg"
                 android:padding="12dp">
 
                 <TextView
                     android:id="@+id/tv_out"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/glass_accent_cyan"
+                    android:textColor="@color/md_primary"
                     android:textSize="11sp"
                     android:typeface="monospace" />
             </ScrollView>

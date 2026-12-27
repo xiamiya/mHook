@@ -31,7 +31,7 @@ public class Config {
         XposedBridge.log("test---"+patch);
         if (RxFileTool.fileExists(patch)){
             XposedBridge.log("test---xxxxx-"+patch);
-            List<File> files = RxFileTool.listFilesInDirWithFilter(patch,".json");
+            List<File> files = cn.mhook.mData.listDir(patch, ".json");
             for (File file:files){
                 String cfg = RxFileTool.readFile2String(file,"utf-8");
                 ret.add(JSONObject.parseObject(cfg));

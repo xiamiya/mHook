@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_home_gradient"
+    android:background="@color/md_bg"
     android:orientation="vertical">
 
     <LinearLayout
@@ -24,7 +24,7 @@
             android:foreground="?android:attr/selectableItemBackgroundBorderless"
             android:padding="8dp"
             android:src="@drawable/ic_back"
-            android:tint="@color/glass_text_primary" />
+            android:tint="@color/md_text_primary" />
 
         <TextView
             android:layout_width="0dp"
@@ -32,7 +32,7 @@
             android:layout_weight="1"
             android:layout_marginLeft="8dp"
             android:text="技能管理"
-            android:textColor="@color/glass_text_primary"
+            android:textColor="@color/md_text_primary"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -40,7 +40,7 @@
             android:id="@+id/btn_new"
             android:layout_width="wrap_content"
             android:layout_height="36dp"
-            android:background="@drawable/bg_glass_btn"
+            android:background="@drawable/md_button_outline"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?android:attr/selectableItemBackground"
@@ -48,7 +48,7 @@
             android:paddingLeft="16dp"
             android:paddingRight="16dp"
             android:text="新建技能"
-            android:textColor="@color/glass_accent_green"
+            android:textColor="@color/md_primary"
             android:textSize="13sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -60,7 +60,7 @@
         android:paddingRight="20dp"
         android:paddingBottom="8dp"
         android:text="技能是 AI 按需读取的逆向知识文档。可编辑内置技能（保存后覆盖）或新建自定义技能，AI 分析时自动可用。"
-        android:textColor="@color/glass_text_tertiary"
+        android:textColor="@color/md_text_tertiary"
         android:textSize="11sp" />
 
     <ScrollView

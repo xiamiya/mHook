@@ -79,21 +79,21 @@ public class McpSettingActivity extends Activity {
 
     private void buildOpItems() {
         addOp("添加自定义服务器", "新增任意 MCP 后端，支持自定义地址与 Token",
-                R.drawable.ic_add, R.color.glass_accent_green, new View.OnClickListener() {
+                R.drawable.ic_add, R.color.md_success, new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
                         addServer();
                     }
                 });
         addOp("一键探测并启用", "自动匹配 MT/玄星逆核/ProxyPin 候选端口",
-                R.drawable.ic_analyze, R.color.glass_accent_cyan, new View.OnClickListener() {
+                R.drawable.ic_analyze, R.color.md_primary, new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
                         probeAll();
                     }
                 });
         addOp("使用说明", "需先在 MT管理器/玄星逆核/ProxyPin 内启动 MCP 服务",
-                R.drawable.ic_help, R.color.glass_text_secondary, new View.OnClickListener() {
+                R.drawable.ic_help, R.color.md_text_secondary, new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
                         cn.mhook.widget.GlassToast.info(McpSettingActivity.this, "请先在对应 App 内启动 MCP 服务并保持运行");
@@ -133,7 +133,7 @@ public class McpSettingActivity extends Activity {
         }
         float travel = 20 * getResources().getDisplayMetrics().density;
         if (on) {
-            toggle.getBackground().setTint(getResources().getColor(R.color.glass_accent_green));
+            toggle.getBackground().setTint(getResources().getColor(R.color.md_success));
             if (knob != null) {
                 knob.setTranslationX(travel);
             }
@@ -354,10 +354,10 @@ public class McpSettingActivity extends Activity {
     private void showInput(String title, String placeholder, String def, final InputCallback cb) {
         final EditText et = new EditText(this);
         et.setHint(placeholder);
-        et.setHintTextColor(getResources().getColor(R.color.glass_text_tertiary));
-        et.setTextColor(getResources().getColor(R.color.glass_text_primary));
+        et.setHintTextColor(getResources().getColor(R.color.md_text_tertiary));
+        et.setTextColor(getResources().getColor(R.color.md_text_primary));
         et.setText(def == null ? "" : def);
-        et.setBackgroundResource(R.drawable.bg_input_glass);
+        et.setBackgroundResource(R.drawable.md_card_bg);
         int density = (int) getResources().getDisplayMetrics().density;
         et.setPadding(density * 16, density * 12, density * 16, density * 12);
         if (title != null && title.contains("Token")) {

@@ -19,11 +19,11 @@ import java.util.List;
 
 import cn.mhook.activity.DonateActivity;
 import cn.mhook.activity.UserAgreementActivity;
-import cn.mhook.activity.ThanksActivity;import cn.mhook.activity.SandboxDumpActivity;
+import cn.mhook.activity.ThanksActivity;
+import cn.mhook.activity.SandboxDumpActivity;
 import cn.mhook.activity.RootlessDumpActivity;
 import cn.mhook.activity.ai.AiActivity;
 import cn.mhook.activity.appxw.AppXWActivity;
-import cn.mhook.activity.DeShellActivity;
 import cn.mhook.activity.dump.DumpActivity;
 import cn.mhook.activity.hook.HookActivity;
 import cn.mhook.activity.mkfix.MKFixActivity;
@@ -36,31 +36,45 @@ public class HomePageBuilder {
     public static final int PAGE_HOOK = 1;
     public static final int PAGE_PATCH = 2;
     public static final int PAGE_SETTINGS = 3;
+    /** 控制台首页。 */
+    public static final int PAGE_CONSOLE = 4;
+    /** 内存分析内联页。 */
+    public static final int PAGE_DUMP = 10;
+    /** 编号 11 原为「加固强度检测」，功能已下线，勿复用。 */
+    public static final int PAGE_SANDBOX = 12;
+    public static final int PAGE_SANDBOX_EBPF = 13;
+    public static final int PAGE_SIGN = 14;
+    public static final int PAGE_ROOTLESS = 15;
+    public static final int PAGE_PROTECT = 16;
+    public static final int PAGE_AI = 17;
+    public static final int PAGE_HOOK_CFG = 18;
+    public static final int PAGE_APPXW = 19;
+    public static final int PAGE_XP = 20;
+    public static final int PAGE_FRIDA = 21;
+    public static final int PAGE_AGREEMENT = 22;
+    public static final int PAGE_THANKS = 23;
+    public static final int PAGE_DONATE = 24;
+    public static final int PAGE_MKFIX = 25;
+    /** 账号与积分。 */
+    public static final int PAGE_CLOUD_ACCOUNT = 27;
+    /** 编号 28 原为「云脱壳」，功能已从开源版本移除，勿复用。 */
+    /** 注册账号。 */
+    public static final int PAGE_CLOUD_REGISTER = 29;
 
-    /**
-     * 隐藏功能「屏幕叠加辅助」是否已解锁。
-     * 故意只放内存：进程被杀（关后台）后自动重置，需要重新在设置 Tab 连点 4 次解锁。
-     */
-    public static boolean overlayAssistUnlocked = false;
+    /** SoDump 内存脱壳（root 直读进程内存）。 */
+    public static final int PAGE_SODUMP = 30;
+
+    /** 编号 31 原为「压力测试」，功能已从开源版本移除，勿复用。 */
+
+    /** 分享论坛（开关 key = forum，缺省开启）。 */
+    public static final int PAGE_FORUM = 32;
+    /** 编号 33 原为「云脱修」，功能已从开源版本移除，勿复用。 */
+    /** 小工具：公众号文章转 Markdown。 */
+    public static final int PAGE_WXMD = 34;
+    // 35–39 预留给后续小工具（抽屉「小工具」分组直接追加，见 FunctionCatalog）
 
     public static View build(Context context, ViewGroup parent, int page) {
         View root = LayoutInflater.from(context).inflate(R.layout.fragment_home, parent, false);
-
-        String title = "", subtitle = "";
-        switch (page) {
-            case PAGE_SHELL: title = "动态分析"; subtitle = "Dump 与沙箱运行"; break;
-            case PAGE_HOOK: title = "Hook"; subtitle = "注入与行为监控"; break;
-            case PAGE_PATCH: title = "应用修复"; subtitle = "热修复与自动改包"; break;
-            case PAGE_SETTINGS: title = "设置"; subtitle = "偏好与系统信息"; break;
-        }
-        TextView titleTv = root.findViewById(R.id.page_title);
-        TextView subtitleTv = root.findViewById(R.id.page_subtitle);
-        if (titleTv != null) {
-            titleTv.setText(title);
-        }
-        if (subtitleTv != null) {
-            subtitleTv.setText(subtitle);
-        }
 
         RecyclerView recycler = root.findViewById(R.id.recycler);
         if (page == PAGE_SETTINGS) {
@@ -98,13 +112,13 @@ public class HomePageBuilder {
 
     private static List<GlassItem> buildGrid(Context context, int page) {
         List<GlassItem> list = new ArrayList<>();
-        int blue = context.getResources().getColor(R.color.glass_accent_blue);
-        int green = context.getResources().getColor(R.color.glass_accent_green);
-        int violet = context.getResources().getColor(R.color.glass_accent_violet);
-        int indigo = context.getResources().getColor(R.color.glass_accent_indigo);
-        int orange = context.getResources().getColor(R.color.glass_accent_orange);
-        int pink = context.getResources().getColor(R.color.glass_accent_pink);
-        int cyan = context.getResources().getColor(R.color.glass_accent_cyan);
+        int blue = context.getResources().getColor(R.color.md_primary);
+        int green = context.getResources().getColor(R.color.md_success);
+        int violet = context.getResources().getColor(R.color.md_primary);
+        int indigo = context.getResources().getColor(R.color.md_primary);
+        int orange = context.getResources().getColor(R.color.md_primary);
+        int pink = context.getResources().getColor(R.color.md_danger);
+        int cyan = context.getResources().getColor(R.color.md_primary);
 
         switch (page) {
             case PAGE_HOOK:
@@ -134,17 +148,6 @@ public class HomePageBuilder {
                         R.drawable.ic_analyze, pink, "AI", blue, GlassItem.TYPE_NAV, new View.OnClickListener() {
                             @Override public void onClick(View v) { RxActivityTool.skipActivity(context, AiActivity.class); }
                         }));
-                list.add(new GlassItem("加固强度检测", "选APK自动加固检测+免root动态分析重打包+签名强度检测", R.drawable.ic_fix, blue, "脱修", orange, GlassItem.TYPE_NAV, new View.OnClickListener() {
-                    @Override public void onClick(View v) {
-                    // 加固强度检测需授权（离线一机一码）
-                    if (cn.mhook.license.LicenseManager.isActivated(context)) {
-                        RxActivityTool.skipActivity(context, DeShellActivity.class);
-                    } else {
-                        cn.mhook.widget.GlassToast.warning(context, "该功能需要授权");
-                        RxActivityTool.skipActivity(context, cn.mhook.license.LicenseActivity.class);
-                    }
-                }
-                }));
                 list.add(new GlassItem("应用保护", "多档位加固：混淆 / 抽取 / VMP / 反调试 / 自校验，支持自有签名",
                         R.drawable.ic_shield, violet, "加固", orange, GlassItem.TYPE_NAV, new View.OnClickListener() {
                             @Override public void onClick(View v) {
@@ -186,24 +189,10 @@ public class HomePageBuilder {
     private static List<GlassItem> buildSettings(Context context) {
         List<GlassItem> list = new ArrayList<>();
         String version = "v" + RxAppTool.getAppVersionName(context, context.getPackageName());
-        int red = context.getResources().getColor(R.color.glass_accent_pink);
-        int blue = context.getResources().getColor(R.color.glass_accent_blue);
-        int violet = context.getResources().getColor(R.color.glass_accent_violet);
-        int pink = context.getResources().getColor(R.color.glass_accent_pink);
-        int orange = context.getResources().getColor(R.color.glass_accent_orange);
-        int cyan = context.getResources().getColor(R.color.glass_accent_cyan);
+        // 设置页图标统一用主色，避免彩色小块破坏蓝灰主题
+        int accent = context.getResources().getColor(R.color.md_primary);
+        int red = accent, blue = accent, violet = accent, pink = accent, orange = accent, cyan = accent;
 
-        list.add(new GlassItem("调试模式", null, R.drawable.ic_bug, red,
-                null, 0, GlassItem.TYPE_TOGGLE, null));
-        // 隐藏功能：在设置 Tab 连点 4 次后出现
-        if (overlayAssistUnlocked) {
-            list.add(new GlassItem("屏幕叠加辅助", "无障碍截图 + 悬浮窗绘制（实验）",
-                    R.drawable.ic_analyze, cyan, null, 0, GlassItem.TYPE_NAV, new View.OnClickListener() {
-                        @Override public void onClick(View v) {
-                            RxActivityTool.skipActivity(context, cn.mhook.overlay.OverlayAssistActivity.class);
-                        }
-                    }));
-        }
         list.add(new GlassItem("检测更新", version, R.drawable.ic_fix, blue,
                 null, 0, GlassItem.TYPE_NAV, new View.OnClickListener() {
                     @Override public void onClick(View v) {
@@ -212,25 +201,13 @@ public class HomePageBuilder {
                         }
                     }
                 }));
-        list.add(new GlassItem("AI设置", "模型地址 / Key / 参数", R.drawable.ic_setting, blue,
-                null, 0, GlassItem.TYPE_NAV, new View.OnClickListener() {
-                    @Override public void onClick(View v) { RxActivityTool.skipActivity(context, cn.mhook.activity.ai.AiSettingActivity.class); }
-                }));
-        list.add(new GlassItem("MCP设置", "MCP 服务器与后端管理", R.drawable.ic_doc, violet,
-                null, 0, GlassItem.TYPE_NAV, new View.OnClickListener() {
-                    @Override public void onClick(View v) { RxActivityTool.skipActivity(context, cn.mhook.activity.ai.McpSettingActivity.class); }
-                }));
         list.add(new GlassItem("用户协议", "重新阅读用户协议与使用需知", R.drawable.ic_doc, violet,
                 null, 0, GlassItem.TYPE_NAV, new View.OnClickListener() {
-                    @Override public void onClick(View v) { RxActivityTool.skipActivity(context, cn.mhook.activity.UserAgreementActivity.class); }
+                    @Override public void onClick(View v) { openInlinePage(context, PAGE_AGREEMENT); }
                 }));
         list.add(new GlassItem("感谢项目", "本应用基于以下开源项目构建", R.drawable.ic_heart, pink,
                 null, 0, GlassItem.TYPE_NAV, new View.OnClickListener() {
-                    @Override public void onClick(View v) { RxActivityTool.skipActivity(context, cn.mhook.activity.ThanksActivity.class); }
-                }));
-        list.add(new GlassItem("推介-智盾加固", "为你的app保驾护航", R.drawable.ic_shield, violet,
-                null, 0, GlassItem.TYPE_NAV, new View.OnClickListener() {
-                    @Override public void onClick(View v) { openUrl(context, "https://zdcod.com"); }
+                    @Override public void onClick(View v) { openInlinePage(context, PAGE_THANKS); }
                 }));
         list.add(new GlassItem("推介-HookNext", "基于 LSPosed 的安卓 Hook 工具", R.drawable.ic_hook, blue,
                 null, 0, GlassItem.TYPE_NAV, new View.OnClickListener() {
@@ -238,9 +215,20 @@ public class HomePageBuilder {
                 }));
         list.add(new GlassItem("打赏支持", null, R.drawable.ic_gift, orange,
                 null, 0, GlassItem.TYPE_NAV, new View.OnClickListener() {
-                    @Override public void onClick(View v) { RxActivityTool.skipActivity(context, DonateActivity.class); }
+                    @Override public void onClick(View v) { openInlinePage(context, PAGE_DONATE); }
+                }));
+        list.add(new GlassItem("加入交流群", "点击加入 QQ 交流群", R.mipmap.ic_messaging_posttype_chat, blue,
+                null, 0, GlassItem.TYPE_NAV, new View.OnClickListener() {
+                    @Override public void onClick(View v) { openUrl(context, "https://qm.qq.com/q/OPyOkq7y4o"); }
                 }));
         return list;
+    }
+
+    /** 设置页里的条目直接在主界面内容区打开，不再另起 Activity。 */
+    private static void openInlinePage(Context context, int page) {
+        if (context instanceof cn.mhook.activity.MainActivity) {
+            ((cn.mhook.activity.MainActivity) context).openInlinePage(page);
+        }
     }
 
     /** 用浏览器打开链接。 */

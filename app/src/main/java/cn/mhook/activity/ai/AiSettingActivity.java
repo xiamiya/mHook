@@ -140,6 +140,6 @@ public class AiSettingActivity extends Activity {
         testResult.setVisibility(View.VISIBLE);
         testResult.setText(msg);
         testResult.setTextColor(getResources().getColor(
-                success ? R.color.glass_accent_green : R.color.glass_accent_red));
+                success ? R.color.md_success : R.color.md_danger));
     }
 }

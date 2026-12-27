@@ -1,15 +1,31 @@
+# ---------------------------------------------------------------- 构建产物与 IDE
 *.iml
-.gradle
-/local.properties
-/.idea
+.gradle/
+.kotlin/
 .idea/
-/AndroidSqlEditorDatabases/
-/captures
-.externalNativeBuild
-.cxx
+.cxx/
+.externalNativeBuild/
+captures/
+build/
+app/build/
+library/build/
+fartmod/build/
+BlackBoxReborn/*/build/
+BlackBoxReborn/build/
+zfart/build/
 /app/release/
-/build
-/app/build
+/out/
+/AndroidSqlEditorDatabases/
+*.log
+*.logcat
+*.hprof
+.DS_Store
+Thumbs.db
+
+# ---------------------------------------------------------------- 本机配置与签名（禁止入库）
+local.properties
+keystore.properties
+key/
 *.jks
 *.keystore
 *.key
@@ -17,56 +33,36 @@
 *.pfx
 *.pk8
 *.der
-!app/src/main/assets/npatch/npatch.key
-!app/src/main/assets/npatch/fpa_app.key
-
-# 签名/隐私
+# 产物重签用的内置签名材料：请自行放入 app/src/main/assets/
 app/src/main/assets/mhook_key.pk8
 app/src/main/assets/mhook_cert.der
 app/src/main/assets/mhook_cert2.der
 app/src/main/assets/mhook_sign.jks
 app/src/main/assets/mhook_native/
-key/
 
-# 一键脱壳/过签模块（新增，不推送）
-app/src/main/java/cn/mhook/activity/DeShellActivity.java
-app/src/main/java/cn/mhook/activity/SandboxDumpCore.java
-app/src/main/java/cn/mhook/activity/IoConfigActivity.java
-app/src/main/java/cn/mhook/activity/SignBypassActivity.java
-app/src/main/java/cn/mhook/mhook/xposed/SignBypass.java
-app/src/main/java/cn/mhook/mhook/xposed/dump/DexConsolidator.java
-app/src/main/java/cn/mhook/mhook/xposed/dump/MethodActiveCaller.java
-app/src/main/java/cn/mhook/npatch/DeShellRepack.java
-app/src/main/java/cn/mhook/npatch/AxmlPatch.java
-app/src/main/java/cn/mhook/npatch/AntiTamperPatch.java
-app/src/main/java/cn/mhook/npatch/NativeBypassInjector.java
-app/src/main/java/cn/mhook/npatch/DexScanner.java
-app/src/main/java/cn/mhook/npatch/DerSignatureKey.java
-app/src/main/java/cn/mhook/npatch/StaticKiller.java
-app/src/main/java/cn/mhook/npatch/NativeCheckPatch.java
-app/src/main/java/cn/mhook/npatch/NpatchDeFingerprint.java
-app/src/main/java/cn/mhook/npatch/IoKiller.java
-app/src/main/res/layout/activity_deshell.xml
-app/src/main/res/layout/activity_io_config.xml
-app/src/main/res/layout/activity_sign_bypass.xml
+# NPatch 模板自带的公开测试密钥库（运行时需要，保留入库）
+!app/src/main/assets/npatch/npatch.key
+!app/src/main/assets/npatch/fpa_app.key
+
+# ---------------------------------------------------------------- 第三方运行资源（未随仓库分发）
+# 以下为体积较大或再分发许可不明确的第三方二进制，需自行放入 app/src/main/assets/
 app/src/main/assets/dpatch/
-
-# 工具/工作产物/第三方
-AGENTS.md
-NPatch/
-work/
-tools/
-downloads/
-out/
-build_log.txt
-frida-server-*
-frida_dump.zip
-frida_dump_extract/
-youpk.zip
-youpk_extract/
-Dpatch*.zip
 app/src/main/assets/killer-app.dex
 app/src/main/assets/killer-dex.jar
 app/src/main/assets/killer_libs/
-app/src/main/java/bin/
-native_mhook/
+app/src/main/assets/fux/source.apk
+
+# ---------------------------------------------------------------- 工作产物 / 工具链 / 缓存
+/work/
+/downloads/
+/tools/py311/
+/NPatch/
+/youpk_extract/
+/frida_dump_extract/
+/*.zip
+frida-server-*
+frida_dump.zip
+youpk.zip
+Dpatch*.zip
+/release/*.apk
+AGENTS.md

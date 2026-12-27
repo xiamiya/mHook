@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_float_glass"
+    android:background="@drawable/md_card_bg"
     android:orientation="vertical"
     android:paddingLeft="20dp"
     android:paddingRight="20dp"
@@ -42,7 +42,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
         android:text="对话框弹出行为"
-        android:textColor="@color/glass_accent_orange"
+        android:textColor="@color/md_primary"
         android:textSize="20sp"
         android:textStyle="bold" />
 

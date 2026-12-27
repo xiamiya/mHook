@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:background="@drawable/bg_glass_card"
+    android:background="@drawable/md_card_bg"
     android:orientation="vertical"
     android:paddingLeft="14dp"
     android:paddingRight="14dp"
@@ -14,7 +14,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="mHook 调试"
-        android:textColor="@color/glass_accent_cyan"
+        android:textColor="@color/md_primary"
         android:textSize="13sp"
         android:textStyle="bold" />
 
@@ -24,6 +24,6 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="2dp"
         android:text="未选择目标"
-        android:textColor="@color/glass_text_secondary"
+        android:textColor="@color/md_text_secondary"
         android:textSize="11sp" />
 </LinearLayout>

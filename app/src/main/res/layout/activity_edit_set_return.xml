@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_home_gradient"
+    android:background="@color/md_bg"
     android:orientation="vertical">
 
     <LinearLayout
@@ -24,14 +24,14 @@
             android:foreground="?android:attr/selectableItemBackgroundBorderless"
             android:padding="8dp"
             android:src="@drawable/ic_back"
-            android:tint="@color/glass_text_primary" />
+            android:tint="@color/md_text_primary" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginLeft="8dp"
             android:text="修改返回值"
-            android:textColor="@color/glass_text_primary"
+            android:textColor="@color/md_text_primary"
             android:textSize="20sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -52,7 +52,7 @@
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_glass_card"
+                android:background="@drawable/md_card_bg"
                 android:paddingLeft="16dp"
                 android:paddingRight="16dp"
                 android:paddingTop="8dp"
@@ -68,7 +68,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:text="类名"
-                        android:textColor="@color/glass_text_secondary"
+                        android:textColor="@color/md_text_secondary"
                         android:textSize="13sp" />
 
                     <EditText
@@ -76,11 +76,11 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:background="@drawable/bg_input_glass"
+                        android:background="@drawable/md_card_bg"
                         android:hint="例：Lcom/abc/ab; com.abc.ab"
                         android:padding="12dp"
-                        android:textColor="@color/glass_text_primary"
-                        android:textColorHint="@color/glass_text_tertiary"
+                        android:textColor="@color/md_text_primary"
+                        android:textColorHint="@color/md_text_tertiary"
                         android:textSize="14sp" />
 
                     <TextView
@@ -88,7 +88,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
                         android:text="方法名"
-                        android:textColor="@color/glass_text_secondary"
+                        android:textColor="@color/md_text_secondary"
                         android:textSize="13sp" />
 
                     <EditText
@@ -96,11 +96,11 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:background="@drawable/bg_input_glass"
+                        android:background="@drawable/md_card_bg"
                         android:hint="例：open isXXX"
                         android:padding="12dp"
-                        android:textColor="@color/glass_text_primary"
-                        android:textColorHint="@color/glass_text_tertiary"
+                        android:textColor="@color/md_text_primary"
+                        android:textColorHint="@color/md_text_tertiary"
                         android:textSize="14sp" />
 
                     <TextView
@@ -108,7 +108,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
                         android:text="参数"
-                        android:textColor="@color/glass_text_secondary"
+                        android:textColor="@color/md_text_secondary"
                         android:textSize="13sp" />
 
                     <EditText
@@ -116,11 +116,11 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:background="@drawable/bg_input_glass"
+                        android:background="@drawable/md_card_bg"
                         android:hint="例：(Lxx/xx;Lyy/yy;) xx.xx,yy.yy"
                         android:padding="12dp"
-                        android:textColor="@color/glass_text_primary"
-                        android:textColorHint="@color/glass_text_tertiary"
+                        android:textColor="@color/md_text_primary"
+                        android:textColorHint="@color/md_text_tertiary"
                         android:textSize="14sp" />
 
                     <TextView
@@ -128,7 +128,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
                         android:text="返回值类型"
-                        android:textColor="@color/glass_text_secondary"
+                        android:textColor="@color/md_text_secondary"
                         android:textSize="13sp" />
 
                     <EditText
@@ -136,11 +136,11 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:background="@drawable/bg_input_glass"
+                        android:background="@drawable/md_card_bg"
                         android:hint="例：Z I"
                         android:padding="12dp"
-                        android:textColor="@color/glass_text_primary"
-                        android:textColorHint="@color/glass_text_tertiary"
+                        android:textColor="@color/md_text_primary"
+                        android:textColorHint="@color/md_text_tertiary"
                         android:textSize="14sp" />
 
                     <TextView
@@ -148,7 +148,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="14dp"
                         android:text="返回值"
-                        android:textColor="@color/glass_text_secondary"
+                        android:textColor="@color/md_text_secondary"
                         android:textSize="13sp" />
 
                     <EditText
@@ -156,11 +156,11 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
-                        android:background="@drawable/bg_input_glass"
+                        android:background="@drawable/md_card_bg"
                         android:hint="例：true 1 或字符串"
                         android:padding="12dp"
-                        android:textColor="@color/glass_text_primary"
-                        android:textColorHint="@color/glass_text_tertiary"
+                        android:textColor="@color/md_text_primary"
+                        android:textColorHint="@color/md_text_tertiary"
                         android:textSize="14sp" />
                 </LinearLayout>
             </FrameLayout>
@@ -177,12 +177,12 @@
                     android:layout_width="0dp"
                     android:layout_height="44dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_glass_btn"
+                    android:background="@drawable/md_button_outline"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
                     android:text="检查"
-                    android:textColor="@color/glass_accent_orange"
+                    android:textColor="@color/md_primary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
 
@@ -192,12 +192,12 @@
                     android:layout_height="44dp"
                     android:layout_marginLeft="12dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_glass_btn"
+                    android:background="@drawable/md_button_outline"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
                     android:text="保存"
-                    android:textColor="@color/glass_accent_green"
+                    android:textColor="@color/md_primary"
                     android:textSize="15sp"
                     android:textStyle="bold"
                     android:visibility="gone" />

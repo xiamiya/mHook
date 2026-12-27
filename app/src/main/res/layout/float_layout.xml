@@ -2,7 +2,7 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="340dp"
-    android:background="@drawable/bg_float_glass">
+    android:background="@drawable/md_card_bg">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -30,7 +30,7 @@
                 android:layout_marginLeft="10dp"
                 android:layout_weight="1"
                 android:text="调试浮窗"
-                android:textColor="#FFFFFF"
+                android:textColor="@color/md_text_primary"
                 android:textSize="13sp"
                 android:textStyle="bold" />
 
@@ -38,14 +38,14 @@
                 android:id="@+id/reduce"
                 android:layout_width="wrap_content"
                 android:layout_height="30dp"
-                android:background="@drawable/bg_glass_pill"
+                android:background="@drawable/md_badge_bg"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center"
                 android:paddingLeft="12dp"
                 android:paddingRight="12dp"
                 android:text="收起"
-                android:textColor="#D9FFFFFF"
+                android:textColor="@color/md_primary"
                 android:textSize="11sp" />
         </LinearLayout>
 
@@ -61,12 +61,12 @@
                 android:id="@+id/tab_debug"
                 android:layout_width="wrap_content"
                 android:layout_height="30dp"
-                android:background="@drawable/bg_glass_pill"
+                android:background="@drawable/md_badge_bg"
                 android:gravity="center"
                 android:paddingLeft="16dp"
                 android:paddingRight="16dp"
                 android:text="调试"
-                android:textColor="@color/glass_accent_orange"
+                android:textColor="@color/md_primary"
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
@@ -75,12 +75,12 @@
                 android:layout_width="wrap_content"
                 android:layout_height="30dp"
                 android:layout_marginLeft="8dp"
-                android:background="@drawable/bg_glass_pill"
+                android:background="@drawable/md_badge_bg"
                 android:gravity="center"
                 android:paddingLeft="16dp"
                 android:paddingRight="16dp"
                 android:text="其他"
-                android:textColor="#80FFFFFF"
+                android:textColor="@color/md_text_secondary"
                 android:textSize="12sp" />
         </LinearLayout>
 
@@ -116,12 +116,12 @@
                     android:layout_height="32dp"
                     android:layout_marginRight="4dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_glass_pill"
+                    android:background="@drawable/md_badge_bg"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
                     android:text="清空"
-                    android:textColor="#D9FFFFFF"
+                    android:textColor="@color/md_primary"
                     android:textSize="12sp" />
 
                 <TextView
@@ -131,12 +131,12 @@
                     android:layout_marginLeft="4dp"
                     android:layout_marginRight="4dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_glass_pill"
+                    android:background="@drawable/md_badge_bg"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
                     android:text="筛选"
-                    android:textColor="#D9FFFFFF"
+                    android:textColor="@color/md_primary"
                     android:textSize="12sp" />
 
                 <TextView
@@ -146,12 +146,12 @@
                     android:layout_marginLeft="4dp"
                     android:layout_marginRight="4dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_glass_pill"
+                    android:background="@drawable/md_badge_bg"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
                     android:text="暂停"
-                    android:textColor="#D9FFFFFF"
+                    android:textColor="@color/md_primary"
                     android:textSize="12sp" />
 
                 <TextView
@@ -160,12 +160,12 @@
                     android:layout_height="32dp"
                     android:layout_marginLeft="4dp"
                     android:layout_weight="1"
-                    android:background="@drawable/bg_glass_pill"
+                    android:background="@drawable/md_badge_bg"
                     android:clickable="true"
                     android:focusable="true"
                     android:gravity="center"
                     android:text="导出"
-                    android:textColor="#D9FFFFFF"
+                    android:textColor="@color/md_primary"
                     android:textSize="12sp" />
             </LinearLayout>
         </LinearLayout>
@@ -186,7 +186,7 @@
                 android:layout_height="44dp"
                 android:layout_marginLeft="10dp"
                 android:layout_marginRight="10dp"
-                android:background="@drawable/bg_glass_pill"
+                android:background="@drawable/md_badge_bg"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center_vertical"
@@ -199,14 +199,14 @@
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
                     android:text="关闭悬浮窗"
-                    android:textColor="#FFFFFF"
+                    android:textColor="@color/md_text_primary"
                     android:textSize="13sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="›"
-                    android:textColor="#80FFFFFF"
+                    android:textColor="@color/md_text_tertiary"
                     android:textSize="18sp" />
             </LinearLayout>
         </LinearLayout>

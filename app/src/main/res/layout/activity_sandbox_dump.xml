@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_home_gradient"
+    android:background="@color/md_bg"
     android:orientation="vertical">
 
     <LinearLayout
@@ -25,7 +25,7 @@
             android:foreground="?android:attr/selectableItemBackgroundBorderless"
             android:padding="8dp"
             android:src="@drawable/ic_back"
-            android:tint="@color/glass_text_primary" />
+            android:tint="@color/md_text_primary" />
 
         <TextView
             android:id="@+id/title"
@@ -33,7 +33,7 @@
             android:layout_height="wrap_content"
             android:layout_marginLeft="8dp"
             android:text="免root动态分析"
-            android:textColor="@color/glass_text_primary"
+            android:textColor="@color/md_text_primary"
             android:textSize="20sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -51,7 +51,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:background="@drawable/bg_glass_card"
+            android:background="@drawable/md_card_bg"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?android:attr/selectableItemBackground">
@@ -62,7 +62,7 @@
                 android:layout_height="52dp"
                 android:gravity="center"
                 android:text="选择 APK 开始分析"
-                android:textColor="@color/glass_accent_orange"
+                android:textColor="@color/md_primary"
                 android:textSize="15sp"
                 android:textStyle="bold" />
         </FrameLayout>
@@ -72,7 +72,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:background="@drawable/bg_glass_card"
+            android:background="@drawable/md_card_bg"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?android:attr/selectableItemBackground">
@@ -83,7 +83,7 @@
                 android:layout_height="52dp"
                 android:gravity="center"
                 android:text="一键清理沙箱"
-                android:textColor="@color/glass_text_secondary"
+                android:textColor="@color/md_text_secondary"
                 android:textSize="15sp" />
         </FrameLayout>
 
@@ -161,6 +161,6 @@
             android:layout_marginBottom="10dp"
             android:gravity="center"
             android:text="注：选择 APK 后自动装入沙箱静默运行并 dump dex，主动加载全部类触发补码回收，全程免root。兼容绝大多数应用，个别带强保护的加固应用可能受沙箱环境影响而无法完成，敬请谅解"
-        android:textColor="@color/glass_text_tertiary"
+        android:textColor="@color/md_text_tertiary"
         android:textSize="12sp" />
 </LinearLayout>

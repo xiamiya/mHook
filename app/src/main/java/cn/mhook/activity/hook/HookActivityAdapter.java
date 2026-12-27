@@ -94,21 +94,21 @@ public class HookActivityAdapter extends BaseQuickAdapter<HookActivityItem, Base
         final TextView enableTip = helper.getView(R.id.enableTip);
         if (item.getEnable()) {
             enableTip.setText("已启用");
-            enableTip.setTextColor(getContext().getResources().getColor(R.color.glass_accent_green));
+            enableTip.setTextColor(getContext().getResources().getColor(R.color.md_success));
         } else {
             enableTip.setText("已禁用");
-            enableTip.setTextColor(getContext().getResources().getColor(R.color.glass_text_tertiary));
+            enableTip.setTextColor(getContext().getResources().getColor(R.color.md_text_tertiary));
         }
         helper.getView(R.id.enableLayout).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 if (enableTip.getText().equals("已启用")) {
                     enableTip.setText("已禁用");
-                    enableTip.setTextColor(getContext().getResources().getColor(R.color.glass_text_tertiary));
+                    enableTip.setTextColor(getContext().getResources().getColor(R.color.md_text_tertiary));
                     jsonCfg.setEnable(false, item.getCfgKey());
                 } else {
                     enableTip.setText("已启用");
-                    enableTip.setTextColor(getContext().getResources().getColor(R.color.glass_accent_green));
+                    enableTip.setTextColor(getContext().getResources().getColor(R.color.md_success));
                     jsonCfg.setEnable(true, item.getCfgKey());
                 }
             }
@@ -120,7 +120,7 @@ public class HookActivityAdapter extends BaseQuickAdapter<HookActivityItem, Base
         }
         final TextView errView = helper.getView(R.id.err);
         errView.setText(" " + err + " ");
-        errView.setTextColor(getContext().getResources().getColor(err == 0 ? R.color.glass_accent_green : R.color.glass_accent_red));
+        errView.setTextColor(getContext().getResources().getColor(err == 0 ? R.color.md_success : R.color.md_danger));
         helper.getView(R.id.errLayout).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {

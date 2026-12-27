@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_home_gradient"
+    android:background="@color/md_bg"
     android:orientation="vertical">
 
     <LinearLayout
@@ -23,7 +23,7 @@
             android:focusable="true"
             android:padding="8dp"
             android:src="@drawable/ic_back"
-            android:tint="@color/glass_text_primary" />
+            android:tint="@color/md_text_primary" />
 
         <TextView
             android:layout_width="0dp"
@@ -33,7 +33,7 @@
             android:ellipsize="end"
             android:maxLines="1"
             android:text="屏幕叠加辅助（实验）"
-            android:textColor="@color/glass_text_primary"
+            android:textColor="@color/md_text_primary"
             android:textSize="20sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -45,7 +45,7 @@
         android:layout_marginLeft="20dp"
         android:layout_marginRight="20dp"
         android:text="状态加载中…"
-        android:textColor="@color/glass_text_tertiary"
+        android:textColor="@color/md_text_tertiary"
         android:textSize="13sp" />
 
     <TextView
@@ -55,10 +55,10 @@
         android:layout_marginLeft="16dp"
         android:layout_marginTop="12dp"
         android:layout_marginRight="16dp"
-        android:background="@drawable/bg_glass_btn"
+        android:background="@drawable/md_button_outline"
         android:gravity="center"
         android:text="1. 开启无障碍服务"
-        android:textColor="@color/glass_text_primary"
+        android:textColor="@color/md_primary"
         android:textStyle="bold" />
 
     <TextView
@@ -68,10 +68,10 @@
         android:layout_marginLeft="16dp"
         android:layout_marginTop="8dp"
         android:layout_marginRight="16dp"
-        android:background="@drawable/bg_glass_btn"
+        android:background="@drawable/md_button_outline"
         android:gravity="center"
         android:text="2. 授权悬浮窗权限"
-        android:textColor="@color/glass_text_primary"
+        android:textColor="@color/md_primary"
         android:textStyle="bold" />
 
     <LinearLayout
@@ -87,10 +87,10 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:background="@drawable/bg_glass_btn"
+            android:background="@drawable/md_button_outline"
             android:gravity="center"
             android:text="3. 开始"
-            android:textColor="@color/glass_text_primary"
+            android:textColor="@color/md_primary"
             android:textStyle="bold" />
 
         <TextView
@@ -99,10 +99,10 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:layout_marginLeft="8dp"
-            android:background="@drawable/bg_glass_btn"
+            android:background="@drawable/md_button_outline"
             android:gravity="center"
             android:text="停止"
-            android:textColor="@color/glass_text_primary"
+            android:textColor="@color/md_primary"
             android:textStyle="bold" />
 
         <TextView
@@ -111,10 +111,10 @@
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:layout_marginLeft="8dp"
-            android:background="@drawable/bg_glass_btn"
+            android:background="@drawable/md_button_outline"
             android:gravity="center"
             android:text="清空"
-            android:textColor="@color/glass_text_primary"
+            android:textColor="@color/md_primary"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -132,17 +132,17 @@
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:text="亮度阈值"
-            android:textColor="@color/glass_text_tertiary"
+            android:textColor="@color/md_text_tertiary"
             android:textSize="13sp" />
 
         <TextView
             android:id="@+id/oa_thr_minus"
             android:layout_width="40dp"
             android:layout_height="34dp"
-            android:background="@drawable/bg_glass_btn"
+            android:background="@drawable/md_button_outline"
             android:gravity="center"
             android:text="－"
-            android:textColor="@color/glass_text_primary" />
+            android:textColor="@color/md_primary" />
 
         <TextView
             android:id="@+id/oa_threshold"
@@ -150,16 +150,16 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:text="150"
-            android:textColor="@color/glass_text_primary" />
+            android:textColor="@color/md_text_primary" />
 
         <TextView
             android:id="@+id/oa_thr_plus"
             android:layout_width="40dp"
             android:layout_height="34dp"
-            android:background="@drawable/bg_glass_btn"
+            android:background="@drawable/md_button_outline"
             android:gravity="center"
             android:text="＋"
-            android:textColor="@color/glass_text_primary" />
+            android:textColor="@color/md_primary" />
 
         <TextView
             android:layout_width="0dp"
@@ -167,17 +167,17 @@
             android:layout_weight="1"
             android:layout_marginLeft="16dp"
             android:text="最大长度"
-            android:textColor="@color/glass_text_tertiary"
+            android:textColor="@color/md_text_tertiary"
             android:textSize="13sp" />
 
         <TextView
             android:id="@+id/oa_len_minus"
             android:layout_width="40dp"
             android:layout_height="34dp"
-            android:background="@drawable/bg_glass_btn"
+            android:background="@drawable/md_button_outline"
             android:gravity="center"
             android:text="－"
-            android:textColor="@color/glass_text_primary" />
+            android:textColor="@color/md_primary" />
 
         <TextView
             android:id="@+id/oa_maxlen"
@@ -185,16 +185,16 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:text="900"
-            android:textColor="@color/glass_text_primary" />
+            android:textColor="@color/md_text_primary" />
 
         <TextView
             android:id="@+id/oa_len_plus"
             android:layout_width="40dp"
             android:layout_height="34dp"
-            android:background="@drawable/bg_glass_btn"
+            android:background="@drawable/md_button_outline"
             android:gravity="center"
             android:text="＋"
-            android:textColor="@color/glass_text_primary" />
+            android:textColor="@color/md_primary" />
     </LinearLayout>
 
     <ScrollView
@@ -221,7 +221,7 @@
         android:layout_margin="12dp"
         android:gravity="center"
         android:text="说明：本页用于个人设备上的屏幕辅助（不修改任何第三方应用）。\n需要「无障碍 + 悬浮窗」权限；亮度阈值/最大长度可现场调参。"
-        android:textColor="@color/glass_text_tertiary"
+        android:textColor="@color/md_text_tertiary"
         android:textSize="12sp" />
 
 </LinearLayout>

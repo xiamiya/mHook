@@ -5,7 +5,7 @@
         android:right="2dp"
         android:bottom="2dp">
         <shape android:shape="oval">
-            <solid android:color="#8CFFFFFF" />
+            <solid android:color="#9AA3AE" />
             <size
                 android:width="7dp"
                 android:height="7dp" />
@@ -16,7 +16,7 @@
         android:right="10dp"
         android:bottom="2dp">
         <shape android:shape="oval">
-            <solid android:color="#8CFFFFFF" />
+            <solid android:color="#9AA3AE" />
             <size
                 android:width="7dp"
                 android:height="7dp" />
@@ -27,7 +27,7 @@
         android:right="2dp"
         android:bottom="10dp">
         <shape android:shape="oval">
-            <solid android:color="#8CFFFFFF" />
+            <solid android:color="#9AA3AE" />
             <size
                 android:width="7dp"
                 android:height="7dp" />

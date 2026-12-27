@@ -357,6 +357,89 @@ public class SandboxDumpActivity extends Activity {
                         try { fos.close(); } catch (Throwable ignored) { }
                     }
                     final String packer = cn.mhook.mhook.xposed.dump.PackerDetector.detect(SandboxDumpActivity.this, apkFile.getAbsolutePath());
+
+                    // 360 / 网易易盾：优先静态还原；失败后回落到通用沙箱流程
+                    if (cn.mhook.analyze.StaticPackerRouter.supported(apkFile.getAbsolutePath())) {
+                        handler.post(new Runnable() {
+                            @Override
+                            public void run() {
+                                setStatus("步骤 1/4：正在准备分析...");
+                                logLine("检测到加固：该应用为「" + packer + "」");
+                                logLine("开始沙箱分析（后台运行，不显示界面）...");
+                            }
+                        });
+                        String pkg = "";
+                        try {
+                            android.content.pm.PackageInfo pi =
+                                    getPackageManager().getPackageArchiveInfo(apkFile.getAbsolutePath(), 0);
+                            if (pi != null && pi.packageName != null) pkg = pi.packageName;
+                        } catch (Throwable ignored) {
+                        }
+                        if (pkg.isEmpty()) pkg = "app";
+                        final String pkgF = pkg;
+                        final StringBuilder sb = new StringBuilder();
+                        boolean staticOk = false;
+                        try {
+                            File zip = cn.mhook.analyze.StaticPackerRouter.buildSandboxZip(
+                                    SandboxDumpActivity.this, apkFile.getAbsolutePath(), pkgF, sb);
+                            File outDir = new File(android.os.Environment.getExternalStoragePublicDirectory(
+                                    android.os.Environment.DIRECTORY_DOWNLOADS), "mhook_dump");
+                            if (!outDir.exists()) outDir.mkdirs();
+                            File dst = new File(outDir, zip.getName());
+                            java.io.InputStream in = new java.io.FileInputStream(zip);
+                            java.io.FileOutputStream fo = new java.io.FileOutputStream(dst);
+                            try {
+                                byte[] buf = new byte[65536];
+                                int n;
+                                while ((n = in.read(buf)) != -1) fo.write(buf, 0, n);
+                            } finally {
+                                try { in.close(); } catch (Throwable ignored) { }
+                                try { fo.close(); } catch (Throwable ignored) { }
+                            }
+                            zip.delete();
+                            final String zname = dst.getName();
+                            staticOk = true;
+                            handler.post(new Runnable() {
+                                @Override
+                                public void run() {
+                                    setStatus("步骤 4/4：分析完成");
+                                    logLine(sb.toString());
+                                    logLine("沙箱分析完成：" + zname);
+                                    android.widget.Toast.makeText(SandboxDumpActivity.this,
+                                            "沙箱分析完成：" + zname, android.widget.Toast.LENGTH_LONG).show();
+                                    reset();
+                                }
+                            });
+                        } catch (Throwable staticErr) {
+                            final String reason = staticErr.getMessage() == null
+                                    ? staticErr.toString() : staticErr.getMessage();
+                            handler.post(new Runnable() {
+                                @Override
+                                public void run() {
+                                    logLine("静态还原失败：" + reason);
+                                }
+                            });
+                            // 与 360 一致：静态还原失败时询问，用户确认后再走沙箱
+                            if (!askSandboxRetry(staticErr)) {
+                                handler.post(new Runnable() {
+                                    @Override
+                                    public void run() {
+                                        logLine("已取消（未尝试沙箱脱壳）");
+                                        reset();
+                                    }
+                                });
+                                return;
+                            }
+                            handler.post(new Runnable() {
+                                @Override
+                                public void run() {
+                                    logLine("改为运行沙箱脱壳...");
+                                }
+                            });
+                        }
+                        if (staticOk) return;
+                    }
+
                     handler.post(new Runnable() {
                         @Override
                         public void run() {
@@ -859,5 +942,28 @@ final InstallResult result = BlackBoxCore.get().installPackageAsUser(apkFile, 0)
     private void reset() {
         busy = false;
         btnChoose.setEnabled(true);
+    }
+
+    /** 静态还原不适配时，询问用户是否改走沙箱脱壳（动态 dump）。 */
+    private boolean askSandboxRetry(Throwable err) {
+        final java.util.concurrent.CountDownLatch latch = new java.util.concurrent.CountDownLatch(1);
+        final boolean[] yes = {false};
+        final String reason = err.getMessage() == null ? err.toString() : err.getMessage();
+        runOnUiThread(() -> new android.app.AlertDialog.Builder(this)
+                .setTitle("静态还原失败")
+                .setMessage("该 360 变种暂未适配静态还原：\n" + reason
+                        + "\n\n是否改为运行沙箱脱壳（动态 dump）？")
+                .setPositiveButton("尝试沙箱脱壳", (d, w) -> {
+                    yes[0] = true;
+                    latch.countDown();
+                })
+                .setNegativeButton("取消", (d, w) -> latch.countDown())
+                .setCancelable(false)
+                .show());
+        try {
+            latch.await();
+        } catch (Throwable ignored) {
+        }
+        return yes[0];
     }
 }

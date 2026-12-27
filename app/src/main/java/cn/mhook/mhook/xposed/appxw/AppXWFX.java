@@ -36,6 +36,7 @@ public class AppXWFX {
             return;
         }
         if (getEnable("dialog")) hookDialog();
+        if (getEnable("show_view")) hookPopup();
         if (getEnable("toast")) hookToast();
         if (getEnable("button")) hookOnClick();
         if (getEnable("activity_goto")) hookActivityOnCreate();
@@ -63,6 +64,215 @@ public class AppXWFX {
                 H.p(H.msg("对话框弹出",param.thisObject.getClass().getName(),putDetail(param,getStackTrace())));
             }
         });
+    }
+
+    /**
+     * 弹窗（show_view 开关）：把常见弹窗实现全部纳入记录，避免某一种实现漏记。
+     * 覆盖：PopupWindow / Dialog（AlertDialog、AppCompat、Material、BottomSheet、自定义 Dialog）/
+     *      DialogFragment（androidx & framework）/ WindowManager.addView（自定义悬浮窗，也是
+     *      Dialog/PopupWindow 最终加窗的兜底路径）/ Dialog 样式 Activity / Snackbar / PopupMenu。
+     */
+    private void hookPopup(){
+        hookPopupWindow();
+        hookAnyDialog();
+        hookDialogFragment("androidx.fragment.app.DialogFragment");
+        hookDialogFragment("android.app.DialogFragment");
+        if (!hookWindowAddView()) {
+            hookWindowGlobalAddView();
+        }
+        hookDialogThemeActivity();
+        hookSnackbar();
+        hookPopupMenu("androidx.appcompat.widget.PopupMenu");
+        hookPopupMenu("android.widget.PopupMenu");
+    }
+
+    private void logPopup(String tag, String target, XC_MethodHook.MethodHookParam param){
+        H.p(H.msg("弹窗弹出", "[" + tag + "] " + target, popupDetail(param)));
+    }
+
+    /** 只记录参数类型/简单值，避免把 View、Context 等对象交给 fastjson 序列化（体积大或抛异常）。 */
+    private static JSONObject popupDetail(XC_MethodHook.MethodHookParam param){
+        JSONObject j = new JSONObject(true);
+        try {
+            if (param != null && param.args != null && param.args.length > 0) {
+                JSONArray a = new JSONArray();
+                for (Object o : param.args) {
+                    if (o == null) {
+                        a.add("null");
+                    } else if (o instanceof Number || o instanceof Boolean || o instanceof CharSequence) {
+                        a.add(o);
+                    } else {
+                        a.add(o.getClass().getName());
+                    }
+                }
+                j.put("详情", a);
+            }
+        } catch (Throwable ignored) {
+        }
+        j.put("调用", getStackTrace());
+        return j;
+    }
+
+    private void hookPopupWindow(){
+        XC_MethodHook cb = new XC_MethodHook() {
+            @Override
+            protected void beforeHookedMethod(MethodHookParam param) throws Throwable {
+                super.beforeHookedMethod(param);
+                logPopup("PopupWindow", param.thisObject.getClass().getName(), param);
+            }
+        };
+        try {
+            XposedBridge.hookAllMethods(android.widget.PopupWindow.class, "showAtLocation", cb);
+            XposedBridge.hookAllMethods(android.widget.PopupWindow.class, "showAsDropDown", cb);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** Dialog.show 覆盖 AlertDialog / AppCompatDialog / MaterialAlertDialog / BottomSheetDialog / 自定义 Dialog。 */
+    private void hookAnyDialog(){
+        try {
+            XposedBridge.hookAllMethods(Dialog.class, "show", new XC_MethodHook() {
+                @Override
+                protected void beforeHookedMethod(MethodHookParam param) throws Throwable {
+                    super.beforeHookedMethod(param);
+                    logPopup("Dialog", param.thisObject.getClass().getName(), param);
+                }
+            });
+        } catch (Throwable ignored) {
+        }
+        // AlertDialog.Builder.show()（未走 Dialog.show 的定制实现也兜住）
+        try {
+            XposedBridge.hookAllMethods(AlertDialog.Builder.class, "show", new XC_MethodHook() {
+                @Override
+                protected void beforeHookedMethod(MethodHookParam param) throws Throwable {
+                    super.beforeHookedMethod(param);
+                    logPopup("AlertDialog.Builder", "AlertDialog.Builder", param);
+                }
+            });
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private void hookDialogFragment(final String className){
+        try {
+            Class<?> c = XposedHelpers.findClass(className, lpparam.classLoader);
+            XC_MethodHook cb = new XC_MethodHook() {
+                @Override
+                protected void beforeHookedMethod(MethodHookParam param) throws Throwable {
+                    super.beforeHookedMethod(param);
+                    String tag = "";
+                    try {
+                        if (param.args != null && param.args.length > 1 && param.args[1] instanceof String) {
+                            tag = " tag=" + param.args[1];
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                    logPopup("DialogFragment", param.thisObject.getClass().getName() + tag, param);
+                }
+            };
+            XposedBridge.hookAllMethods(c, "show", cb);
+            XposedBridge.hookAllMethods(c, "showNow", cb);
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** 自定义悬浮窗 / Dialog/PopupWindow 最终加窗的通用路径（兜底，能抓到 override show 的实现）。 */
+    private boolean hookWindowAddView(){
+        try {
+            Class<?> wmi = XposedHelpers.findClass("android.view.WindowManagerImpl", lpparam.classLoader);
+            XposedBridge.hookAllMethods(wmi, "addView", new XC_MethodHook() {
+                @Override
+                protected void beforeHookedMethod(MethodHookParam param) throws Throwable {
+                    super.beforeHookedMethod(param);
+                    String view = "";
+                    try {
+                        if (param.args != null && param.args.length > 0 && param.args[0] != null) {
+                            view = param.args[0].getClass().getName();
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                    logPopup("WindowManager窗口", view, param);
+                }
+            });
+            return true;
+        } catch (Throwable ignored) {
+            return false;
+        }
+    }
+
+    private void hookWindowGlobalAddView(){
+        try {
+            Class<?> wmg = XposedHelpers.findClass("android.view.WindowManagerGlobal", lpparam.classLoader);
+            XposedBridge.hookAllMethods(wmg, "addView", new XC_MethodHook() {
+                @Override
+                protected void beforeHookedMethod(MethodHookParam param) throws Throwable {
+                    super.beforeHookedMethod(param);
+                    String view = "";
+                    try {
+                        if (param.args != null && param.args.length > 0 && param.args[0] != null) {
+                            view = param.args[0].getClass().getName();
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                    logPopup("WindowManagerGlobal窗口", view, param);
+                }
+            });
+        } catch (Throwable ignored) {
+        }
+    }
+
+    /** Dialog 样式（悬浮窗主题）的 Activity：某些“更新弹窗”实际是透明 Activity。 */
+    private void hookDialogThemeActivity(){
+        try {
+            XposedBridge.hookAllMethods(Activity.class, "onCreate", new XC_MethodHook() {
+                @Override
+                protected void beforeHookedMethod(MethodHookParam param) throws Throwable {
+                    super.beforeHookedMethod(param);
+                    try {
+                        Activity a = (Activity) param.thisObject;
+                        // 不做启动页排除：按用户要求，Dialog 主题的 Activity 一律记录
+                        // （界面启动开关开着时本来也会记录，这里多打一条 [Dialog样式Activity] 便于筛选）。
+                        android.util.TypedValue tv = new android.util.TypedValue();
+                        boolean floating = a.getTheme() != null
+                                && a.getTheme().resolveAttribute(android.R.attr.windowIsFloating, tv, true)
+                                && tv.data != 0;
+                        if (floating) {
+                            logPopup("Dialog样式Activity", a.getClass().getName(), param);
+                        }
+                    } catch (Throwable ignored) {
+                    }
+                }
+            });
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private void hookSnackbar(){
+        try {
+            Class<?> c = XposedHelpers.findClass("com.google.android.material.snackbar.Snackbar", lpparam.classLoader);
+            XposedBridge.hookAllMethods(c, "show", new XC_MethodHook() {
+                @Override
+                protected void beforeHookedMethod(MethodHookParam param) throws Throwable {
+                    super.beforeHookedMethod(param);
+                    logPopup("Snackbar", param.thisObject.getClass().getName(), param);
+                }
+            });
+        } catch (Throwable ignored) {
+        }
+    }
+
+    private void hookPopupMenu(String className){
+        try {
+            Class<?> c = XposedHelpers.findClass(className, lpparam.classLoader);
+            XposedBridge.hookAllMethods(c, "show", new XC_MethodHook() {
+                @Override
+                protected void beforeHookedMethod(MethodHookParam param) throws Throwable {
+                    super.beforeHookedMethod(param);
+                    logPopup("PopupMenu", param.thisObject.getClass().getName(), param);
+                }
+            });
+        } catch (Throwable ignored) {
+        }
     }
 
     private void hookToast(){
@@ -143,7 +353,7 @@ public class AppXWFX {
                 || p.startsWith("/data/misc/") || p.startsWith("/data/local/tmp/")
                 || p.indexOf("/cache/") >= 0
                 || p.endsWith(".dex") || p.endsWith(".apk") || p.endsWith(".odex") || p.endsWith(".vdex")
-                || p.startsWith("/data/user/0/cn.mhook.mhook");
+                || p.startsWith("/data/user/0/xm.mhook.pro");
     }
 
     private void hookOnClick(){

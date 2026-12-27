@@ -50,7 +50,7 @@ public class SkillManageActivity extends Activity {
         if (skills.length == 0) {
             TextView empty = new TextView(this);
             empty.setText("暂无技能");
-            empty.setTextColor(getResources().getColor(R.color.glass_text_tertiary));
+            empty.setTextColor(getResources().getColor(R.color.md_text_tertiary));
             empty.setTextSize(13);
             empty.setPadding(dp(8), dp(16), dp(8), dp(8));
             list.addView(empty);
@@ -68,7 +68,7 @@ public class SkillManageActivity extends Activity {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setBackgroundResource(R.drawable.bg_glass_card);
+        card.setBackgroundResource(R.drawable.md_card_bg);
         card.setPadding(dp(16), dp(12), dp(12), dp(12));
         LinearLayout.LayoutParams clp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -81,7 +81,7 @@ public class SkillManageActivity extends Activity {
 
         TextView title = new TextView(this);
         title.setText(name);
-        title.setTextColor(getResources().getColor(R.color.glass_text_primary));
+        title.setTextColor(getResources().getColor(R.color.md_text_primary));
         title.setTextSize(15);
         texts.addView(title);
 
@@ -95,12 +95,12 @@ public class SkillManageActivity extends Activity {
             s = "自定义技能";
         }
         status.setText(s);
-        status.setTextColor(getResources().getColor(R.color.glass_text_tertiary));
+        status.setTextColor(getResources().getColor(R.color.md_text_tertiary));
         status.setTextSize(11);
         texts.addView(status);
         card.addView(texts);
 
-        TextView edit = makeBtn("编辑", R.color.glass_accent_cyan);
+        TextView edit = makeBtn("编辑", R.color.md_primary);
         edit.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -110,7 +110,7 @@ public class SkillManageActivity extends Activity {
         card.addView(edit);
 
         if (user) {
-            TextView del = makeBtn("删除", R.color.glass_accent_red);
+            TextView del = makeBtn("删除", R.color.md_danger);
             del.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
@@ -168,8 +168,8 @@ public class SkillManageActivity extends Activity {
         final EditText name = new EditText(this);
         name.setHint("技能名（字母/数字/-/_/.）");
         name.setInputType(InputType.TYPE_CLASS_TEXT);
-        name.setTextColor(getResources().getColor(R.color.glass_text_primary));
-        name.setHintTextColor(getResources().getColor(R.color.glass_text_tertiary));
+        name.setTextColor(getResources().getColor(R.color.md_text_primary));
+        name.setHintTextColor(getResources().getColor(R.color.md_text_tertiary));
         name.setTextSize(14);
         box.addView(name);
 
@@ -221,8 +221,8 @@ public class SkillManageActivity extends Activity {
         et.setMinLines(12);
         et.setGravity(Gravity.TOP | Gravity.START);
         et.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
-        et.setTextColor(getResources().getColor(R.color.glass_text_primary));
-        et.setHintTextColor(getResources().getColor(R.color.glass_text_tertiary));
+        et.setTextColor(getResources().getColor(R.color.md_text_primary));
+        et.setHintTextColor(getResources().getColor(R.color.md_text_tertiary));
         et.setTextSize(12);
         return et;
     }
@@ -236,7 +236,7 @@ public class SkillManageActivity extends Activity {
         tv.setPadding(dp(12), dp(8), dp(12), dp(8));
         tv.setClickable(true);
         tv.setFocusable(true);
-        tv.setBackgroundResource(R.drawable.bg_glass_btn);
+        tv.setBackgroundResource(R.drawable.md_button_outline);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.leftMargin = dp(8);

@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/md_bg"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="12dp"
+        android:paddingRight="20dp"
+        android:paddingTop="24dp"
+        android:paddingBottom="8dp">
+
+        <ImageView
+            android:id="@+id/btn_back"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:foreground="?android:attr/selectableItemBackgroundBorderless"
+            android:padding="8dp"
+            android:src="@drawable/ic_back"
+            android:tint="@color/md_text_primary" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="8dp"
+            android:text="IO 重定向配置"
+            android:textColor="@color/md_text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingLeft="20dp"
+            android:paddingRight="20dp"
+            android:paddingBottom="24dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/md_card_bg"
+                android:gravity="center"
+                android:padding="12dp"
+                android:text="选择强度"
+                android:textColor="@color/md_text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/opt_level"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/md_card_bg"
+                android:padding="14dp"
+                android:text="Lv.2 – IO Hook + PMS Hook"
+                android:textColor="@color/md_text_primary"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/md_card_bg"
+                android:gravity="center"
+                android:padding="12dp"
+                android:text="签名验证方案"
+                android:textColor="@color/md_text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/opt_scheme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/md_card_bg"
+                android:padding="14dp"
+                android:text="IBinder 代理"
+                android:textColor="@color/md_text_primary"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/md_card_bg"
+                android:gravity="center"
+                android:padding="12dp"
+                android:text="方案开关"
+                android:textColor="@color/md_text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/opt_io"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/md_card_bg"
+                android:padding="14dp"
+                android:text="路径重定向   [开启]"
+                android:textColor="@color/md_text_primary"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/opt_reuse"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/md_card_bg"
+                android:padding="14dp"
+                android:text="数据复用优化   [开启]"
+                android:textColor="@color/md_text_primary"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/opt_debug"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/md_card_bg"
+                android:padding="14dp"
+                android:text="可调试(debuggable)   [关闭]"
+                android:textColor="@color/md_text_primary"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/md_card_bg"
+                android:gravity="center"
+                android:padding="12dp"
+                android:text="配置 android:shareUserId"
+                android:textColor="@color/md_text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <EditText
+                android:id="@+id/opt_share_uid"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/md_card_bg"
+                android:hint="为空表示不做修改"
+                android:inputType="text"
+                android:padding="14dp"
+                android:textColor="@color/md_text_primary"
+                android:textColorHint="@color/md_text_secondary"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:paddingLeft="4dp"
+                android:text="注意：相同 sharedUserId 的 App 签名要保持一致！"
+                android:textColor="@color/md_text_secondary"
+                android:textSize="11sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:background="@drawable/md_card_bg"
+                android:padding="12dp"
+                android:text="该功能仅供学习交流、测试自己APP签名校验强度，不得用于非法用途，造成的后果使用者责任自负！"
+                android:textColor="@color/md_text_secondary"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/btn_ok"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/md_button_outline"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="确定"
+                android:textColor="@color/md_primary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

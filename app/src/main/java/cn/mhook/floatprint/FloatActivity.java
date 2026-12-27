@@ -192,13 +192,20 @@ public class FloatActivity {
         final TextView tabOther = view.findViewById(R.id.tab_other);
         final View logPanel = view.findViewById(R.id.log_panel);
         final View settingPanel = view.findViewById(R.id.setting_panel);
+        // 蓝白主题下选中=主色加粗，未选中=次级灰（不能用白色，白底看不清）
+        final int tabOn = context.getResources().getColor(R.color.md_primary);
+        final int tabOff = context.getResources().getColor(R.color.md_text_secondary);
+        tabDebug.setTextColor(tabOn);
+        tabOther.setTextColor(tabOff);
         tabDebug.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 logPanel.setVisibility(View.VISIBLE);
                 settingPanel.setVisibility(View.GONE);
-                tabDebug.setTextColor(0xFFEA580C);
-                tabOther.setTextColor(0x80FFFFFF);
+                tabDebug.setTextColor(tabOn);
+                tabOther.setTextColor(tabOff);
+                tabDebug.setTypeface(null, android.graphics.Typeface.BOLD);
+                tabOther.setTypeface(null, android.graphics.Typeface.NORMAL);
             }
         });
         tabOther.setOnClickListener(new View.OnClickListener() {
@@ -206,8 +213,10 @@ public class FloatActivity {
             public void onClick(View v) {
                 logPanel.setVisibility(View.GONE);
                 settingPanel.setVisibility(View.VISIBLE);
-                tabDebug.setTextColor(0x80FFFFFF);
-                tabOther.setTextColor(0xFFEA580C);
+                tabDebug.setTextColor(tabOff);
+                tabOther.setTextColor(tabOn);
+                tabDebug.setTypeface(null, android.graphics.Typeface.NORMAL);
+                tabOther.setTypeface(null, android.graphics.Typeface.BOLD);
             }
         });
     }

@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_home_gradient"
+    android:background="@color/md_bg"
     android:orientation="vertical">
 
     <LinearLayout
@@ -25,14 +25,14 @@
             android:foreground="?android:attr/selectableItemBackgroundBorderless"
             android:padding="8dp"
             android:src="@drawable/ic_back"
-            android:tint="@color/glass_text_primary" />
+            android:tint="@color/md_text_primary" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginLeft="8dp"
             android:text="应用分析"
-            android:textColor="@color/glass_text_primary"
+            android:textColor="@color/md_text_primary"
             android:textSize="20sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -54,7 +54,7 @@
                 android:id="@+id/aiSelectAppCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_glass_card"
+                android:background="@drawable/md_card_bg"
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?android:attr/selectableItemBackground"
@@ -76,7 +76,7 @@
                             android:layout_height="20dp"
                             android:layout_gravity="center"
                             android:src="@drawable/ic_app_grid"
-                            android:tint="@color/glass_accent_blue" />
+                            android:tint="@color/md_primary" />
                     </FrameLayout>
 
                     <LinearLayout
@@ -90,7 +90,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="目标应用"
-                            android:textColor="@color/glass_text_secondary"
+                            android:textColor="@color/md_text_secondary"
                             android:textSize="12sp" />
 
                 <TextView
@@ -99,7 +99,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="未选择（点击选择 APK）\n提示：请将需分析应用复制到您所用的 MCP 服务器指定目录"
-                    android:textColor="@color/glass_text_tertiary"
+                    android:textColor="@color/md_text_tertiary"
                     android:textSize="15sp"
                     android:textStyle="bold" />
                     </LinearLayout>
@@ -108,7 +108,7 @@
                         android:layout_width="18dp"
                         android:layout_height="18dp"
                         android:src="@drawable/ic_chevron"
-                        android:tint="@color/glass_text_tertiary" />
+                        android:tint="@color/md_text_tertiary" />
                 </LinearLayout>
             </FrameLayout>
 
@@ -117,7 +117,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="10dp"
-                android:background="@drawable/bg_glass_card"
+                android:background="@drawable/md_card_bg"
                 android:padding="12dp">
 
                 <EditText
@@ -127,8 +127,8 @@
                     android:background="@android:color/transparent"
                     android:gravity="top"
                     android:hint="输入你的需求，例如：分析某应用的 VIP 检测逻辑并返回固定值"
-                    android:textColor="@color/glass_text_primary"
-                    android:textColorHint="@color/glass_text_tertiary"
+                    android:textColor="@color/md_text_primary"
+                    android:textColorHint="@color/md_text_tertiary"
                     android:textSize="14sp"
                     android:inputType="textMultiLine" />
             </FrameLayout>
@@ -146,7 +146,7 @@
                     android:layout_height="56dp"
                     android:layout_weight="1"
                     android:layout_marginRight="4dp"
-                    android:background="@drawable/bg_glass_btn"
+                    android:background="@drawable/md_button_outline"
                     android:clickable="true"
                     android:focusable="true"
                     android:foreground="?android:attr/selectableItemBackground"
@@ -157,14 +157,14 @@
                         android:layout_width="22dp"
                         android:layout_height="22dp"
                         android:src="@drawable/ic_play"
-                        android:tint="@color/glass_accent_cyan" />
+                        android:tint="@color/md_primary" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:text="开始分析"
-                        android:textColor="@color/glass_accent_cyan"
+                        android:textColor="@color/md_primary"
                         android:textSize="11sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -176,7 +176,7 @@
                     android:layout_weight="1"
                     android:layout_marginLeft="4dp"
                     android:layout_marginRight="4dp"
-                    android:background="@drawable/bg_glass_btn"
+                    android:background="@drawable/md_button_outline"
                     android:clickable="true"
                     android:focusable="true"
                     android:foreground="?android:attr/selectableItemBackground"
@@ -187,14 +187,14 @@
                         android:layout_width="22dp"
                         android:layout_height="22dp"
                         android:src="@drawable/ic_stop"
-                        android:tint="@color/glass_accent_red" />
+                        android:tint="@color/md_danger" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:text="停止"
-                        android:textColor="@color/glass_accent_red"
+                        android:textColor="@color/md_danger"
                         android:textSize="11sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -280,7 +280,7 @@
             android:layout_height="64dp"
             android:layout_weight="1"
             android:layout_marginRight="4dp"
-            android:background="@drawable/bg_glass_btn"
+            android:background="@drawable/md_button_outline"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?android:attr/selectableItemBackground"
@@ -291,14 +291,14 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_pencil"
-                android:tint="@color/glass_accent_blue" />
+                android:tint="@color/md_primary" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
                 android:text="填入编辑页"
-                android:textColor="@color/glass_accent_blue"
+                android:textColor="@color/md_primary"
                 android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -310,7 +310,7 @@
             android:layout_weight="1"
             android:layout_marginLeft="4dp"
             android:layout_marginRight="4dp"
-            android:background="@drawable/bg_glass_btn"
+            android:background="@drawable/md_button_outline"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?android:attr/selectableItemBackground"
@@ -321,14 +321,14 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_save"
-                android:tint="@color/glass_accent_green" />
+                android:tint="@color/md_success" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
                 android:text="保存配置"
-                android:textColor="@color/glass_accent_green"
+                android:textColor="@color/md_success"
                 android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -340,7 +340,7 @@
             android:layout_weight="1"
             android:layout_marginLeft="4dp"
             android:layout_marginRight="4dp"
-            android:background="@drawable/bg_glass_btn"
+            android:background="@drawable/md_button_outline"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?android:attr/selectableItemBackground"
@@ -351,14 +351,14 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_fix"
-                android:tint="@color/glass_accent_orange" />
+                android:tint="@color/md_primary" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
                 android:text="生成修复包"
-                android:textColor="@color/glass_accent_orange"
+                android:textColor="@color/md_primary"
                 android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -369,7 +369,7 @@
             android:layout_height="64dp"
             android:layout_weight="1"
             android:layout_marginLeft="4dp"
-            android:background="@drawable/bg_glass_btn"
+            android:background="@drawable/md_button_outline"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?android:attr/selectableItemBackground"
@@ -380,14 +380,14 @@
                 android:layout_width="24dp"
                 android:layout_height="24dp"
                 android:src="@drawable/ic_copy"
-                android:tint="@color/glass_accent_purple" />
+                android:tint="@color/md_primary" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
                 android:text="复制"
-                android:textColor="@color/glass_accent_purple"
+                android:textColor="@color/md_primary"
                 android:textSize="11sp"
                 android:textStyle="bold" />
         </LinearLayout>

@@ -40,6 +40,10 @@ public class SandboxDexDumper {
     private static volatile boolean sDiagLogged = false;
     /** immediate 这一遍跑在目标 App 主线程，禁止做主动加载（会类初始化死锁） */
     private static volatile boolean sImmediatePass = false;
+    // 宿主(mHook/BlackBox)自身 dex 的签名(len-crc)：虚拟进程里这些 dex 也会挂在
+    // 类加载器链上被枚举到，必须排除，否则会和目标 App 的 dex 混在一起（表现为数量虚高/编号断档）。
+    private static final Set<String> sHostDexKeys = new HashSet<>();
+    private static volatile boolean sHostKeysDone = false;
 
     public static void start(File outDir, ClassLoader appClassLoader) {
         start(outDir, appClassLoader, null);
@@ -68,6 +72,11 @@ public class SandboxDexDumper {
         } catch (Throwable ignored) {
         }
         Log.i(TAG, "SandboxDexDumper.start out=" + outDir + " cl=" + startCl);
+        // 先登记宿主自身 dex 的签名（内存直读，开销小），后续落盘时一律跳过。
+        try {
+            collectHostDexKeys(outDir);
+        } catch (Throwable ignored) {
+        }
         // 主线程只做「轻量」的已加载 dex 枚举：必须快，否则会卡住目标 App 的 Application.onCreate，
         // 导致它后面的 dex 永远加载不出来（典型表现：只抓得到第一阶段那几个 dex）。
         // 内存 carve / 类主动加载 / 去重整理 这些重活全部挪到后台线程去做。
@@ -265,6 +274,53 @@ public class SandboxDexDumper {
         }
     }
 
+    /**
+     * 登记宿主(mHook/BlackBox)自身 dex 的 len-crc 签名。
+     * 本类由宿主的 PathClassLoader 加载，直接读它的 dexElements 即可拿到宿主 dex 的原始字节。
+     */
+    private static void collectHostDexKeys(File outDir) {
+        if (sHostKeysDone) return;
+        sHostKeysDone = true;
+        try {
+            ClassLoader cl = SandboxDexDumper.class.getClassLoader();
+            int guard = 0;
+            while (cl != null && guard++ < 2) {
+                try {
+                    Object pathList = getField(cl, "pathList");
+                    Object[] elements = pathList != null ? (Object[]) getField(pathList, "dexElements") : null;
+                    if (elements != null) {
+                        for (Object el : elements) {
+                            try {
+                                Object dexFile = getField(el, "dexFile");
+                                if (dexFile == null) continue;
+                                Object cookieObj = getField(dexFile, "mCookie");
+                                long[] cookies = null;
+                                if (cookieObj instanceof long[]) cookies = (long[]) cookieObj;
+                                else if (cookieObj instanceof Number) cookies = new long[]{((Number) cookieObj).longValue()};
+                                if (cookies == null) continue;
+                                for (long c : cookies) {
+                                    if (c == 0) continue;
+                                    byte[] data = UnsafeAccess.readArtDex(c);
+                                    if (data == null || data.length < 0x70) continue;
+                                    CRC32 crc = new CRC32();
+                                    crc.update(data);
+                                    sHostDexKeys.add(data.length + "-" + crc.getValue());
+                                }
+                            } catch (Throwable ignored) {
+                            }
+                        }
+                    }
+                } catch (Throwable ignored) {
+                }
+                cl = cl.getParent();
+            }
+            Log.i(TAG, "host dex excluded=" + sHostDexKeys.size());
+            hookHitLog(outDir, "宿主排除", "已登记宿主 dex " + sHostDexKeys.size() + " 个（落盘时跳过）");
+        } catch (Throwable t) {
+            Log.i(TAG, "collectHostDexKeys fail: " + t);
+        }
+    }
+
     private static void dumpCookie(long c, EnumStats st) {
         if (c == 0) return;
         synchronized (sSeenCookies) {
@@ -317,6 +373,13 @@ public class SandboxDexDumper {
         CRC32 crc = new CRC32();
         crc.update(data);
         String key = data.length + "-" + crc.getValue();
+        // 宿主 dex（mHook/BlackBox 自身）直接跳过，不计入落盘/数量
+        if (sHostDexKeys.contains(key)) {
+            synchronized (sDumped) {
+                sDumped.add(key);
+            }
+            return false;
+        }
         synchronized (sDumped) {
             if (sDumped.contains(key)) return false;
             sDumped.add(key);

@@ -17,9 +17,11 @@
             android:id="@+id/con"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:fontFamily="monospace"
             android:text="TextView"
-            android:textSize="10dp"
-            android:textIsSelectable="true"/>
+            android:textColor="@color/md_text_primary"
+            android:textSize="12sp"
+            android:textIsSelectable="true" />
 
     </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

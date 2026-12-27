@@ -28,7 +28,8 @@ public class XposedMain implements IXposedHookLoadPackage, IXposedHookZygoteInit
 
     @Override
     public void handleLoadPackage(XC_LoadPackage.LoadPackageParam loadPackageParam) throws Throwable {
-        if (loadPackageParam.packageName.equals("cn.mhook.mhook")){
+        // 用 applicationId（xm.mhook.pro）判断自身进程；Java 包名 cn.mhook.mhook 是另一回事
+        if (loadPackageParam.packageName.equals(HookLoader.modulePackageName)){
             // 模块自身进程：仅做自身标记，不注入 Hook 逻辑。
             // 注意：MainActivity.xp() 可能不存在，必须容错，否则会抛 NoSuchMethodError 污染日志。
             try {

@@ -11,7 +11,7 @@ public class PrintData {
 
 
     public static void putData(Context context, String str){
-        Uri bookUri = Uri.parse("content://mHookData/print");
+        Uri bookUri = Uri.parse("content://xm.mhook.pro.mHookData/print");
         for (int i = 0; i < 3; i++) {
             try {
                 ContentValues values = new ContentValues();
@@ -27,7 +27,7 @@ public class PrintData {
     }
 
     public static JSONObject getData(Context context,int startId){
-        Uri bookUri = Uri.parse("content://mHookData/print");
+        Uri bookUri = Uri.parse("content://xm.mhook.pro.mHookData/print");
         JSONObject ret = new JSONObject(true);
         JSONArray msgArr = new JSONArray();
         Cursor bookCursor = context.getContentResolver().query(bookUri, new String[]{"_id", "msg", "time"}, "_id>?", new String[]{String.valueOf(startId)}, null);
@@ -48,7 +48,7 @@ public class PrintData {
     }
 
     public static void delAll(Context context){
-        Uri bookUri = Uri.parse("content://mHookData/print");
+        Uri bookUri = Uri.parse("content://xm.mhook.pro.mHookData/print");
         context.getContentResolver().delete(bookUri,"_id>?",new String[]{"0"});
     }
 

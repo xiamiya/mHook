@@ -19,7 +19,7 @@ public class appCfg {
     public static Context context;
 
     public static JSONObject getAppCfg(String pkg){
-        Uri bookUri = Uri.parse("content://mHookData/appCfg");
+        Uri bookUri = Uri.parse("content://xm.mhook.pro.mHookData/appCfg");
         Cursor bookCursor = context.getContentResolver().query(bookUri, new String[]{"_id", "pkg","config"}, "pkg=?", new String[]{pkg}, null);
         if (bookCursor != null) {
             while (bookCursor.moveToNext()) {
@@ -34,7 +34,7 @@ public class appCfg {
     }
 
     public static void setAppCfg(String pkg,String key,Object value){
-        Uri bookUri = Uri.parse("content://mHookData/appCfg");
+        Uri bookUri = Uri.parse("content://xm.mhook.pro.mHookData/appCfg");
         ContentValues values = new ContentValues();
         if (getAppCfg(pkg)==null){
             JSONObject set = new JSONObject(true);

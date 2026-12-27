@@ -96,9 +96,11 @@ public class MemoryDexDumper {
                             String cons = DexConsolidator.consolidate(new File(dumpDir));
                             if (cons != null) DumpLogger.event("整理", cons);
                             scanAndWriteRealApp();
-                            try { activeCallOnce(); } catch (Throwable ignored) {
-                            }
-                            try { redumpFilled(); } catch (Throwable ignored) {
+                            if (!hasLidumpConfig()) {
+                                try { activeCallOnce(); } catch (Throwable ignored) {
+                                }
+                                try { redumpFilled(); } catch (Throwable ignored) {
+                                }
                             }
                             continue;
                         }
@@ -111,9 +113,11 @@ public class MemoryDexDumper {
                             String cons = DexConsolidator.consolidate(new File(dumpDir));
                             if (cons != null) DumpLogger.event("整理", cons);
                             scanAndWriteRealApp();
-                            try { activeCallOnce(); } catch (Throwable ignored) {
-                            }
-                            try { redumpFilled(); } catch (Throwable ignored) {
+                            if (!hasLidumpConfig()) {
+                                try { activeCallOnce(); } catch (Throwable ignored) {
+                                }
+                                try { redumpFilled(); } catch (Throwable ignored) {
+                                }
                             }
                             DumpLogger.writeSummary();
                         }
@@ -126,6 +130,12 @@ public class MemoryDexDumper {
                 }
             }
         }).start();
+    }
+
+    /** 原生脱壳配置存在时（原生扫描/原生+主动），主动调用与回填交由 LidumpRunner 统一调度，
+     *  标准引擎只保留收集输出，避免两套 active 重复跑并触发抽取壳崩溃。 */
+    private static boolean hasLidumpConfig() {
+        try { return new File(dumpDir, "lidump.json").exists(); } catch (Throwable t) { return false; }
     }
 
     /** 遍历 ClassLoader 链，读各 dexElements 的 DexFile.mCookie，用 begin/size 读取。 */

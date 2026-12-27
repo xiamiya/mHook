@@ -2,7 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_home_gradient"
+    android:background="@color/md_bg"
     android:orientation="vertical">
 
     <LinearLayout
@@ -24,14 +24,14 @@
             android:foreground="?android:attr/selectableItemBackgroundBorderless"
             android:padding="8dp"
             android:src="@drawable/ic_back"
-            android:tint="@color/glass_text_primary" />
+            android:tint="@color/md_text_primary" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginLeft="8dp"
             android:text="重打包分析（免root）"
-            android:textColor="@color/glass_text_primary"
+            android:textColor="@color/md_text_primary"
             android:textSize="20sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -48,11 +48,11 @@
             android:id="@+id/file_info"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_glass_card"
+            android:background="@drawable/md_card_bg"
             android:gravity="center"
             android:padding="16dp"
             android:text="未选择 APK"
-            android:textColor="@color/glass_text_secondary"
+            android:textColor="@color/md_text_secondary"
             android:textSize="13sp" />
 
         <LinearLayout
@@ -66,12 +66,12 @@
                 android:layout_width="0dp"
                 android:layout_height="44dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_glass_btn"
+                android:background="@drawable/md_button_outline"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center"
                 android:text="选择 APK"
-                android:textColor="@color/glass_text_primary"
+                android:textColor="@color/md_primary"
                 android:textSize="15sp"
                 android:textStyle="bold" />
 
@@ -81,12 +81,12 @@
                 android:layout_height="44dp"
                 android:layout_marginLeft="12dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_glass_btn"
+                android:background="@drawable/md_button_outline"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center"
                 android:text="开始重打包"
-                android:textColor="@color/glass_accent_orange"
+                android:textColor="@color/md_primary"
                 android:textSize="15sp"
                 android:textStyle="bold" />
         </LinearLayout>
@@ -97,7 +97,7 @@
             android:layout_marginTop="10dp"
             android:gravity="center"
             android:text="流程：选APK → 嵌入动态分析模块并重签名（NPatch）→ 导出 patched APK → 安装运行即自动动态分析"
-            android:textColor="@color/glass_text_tertiary"
+            android:textColor="@color/md_text_tertiary"
             android:textSize="11sp" />
 
         <TextView
@@ -106,7 +106,7 @@
             android:layout_marginTop="4dp"
             android:gravity="center"
             android:text="签名强度检测：Java签名API篡改返回原签名 + 读取自身APK重定向到原包副本；硬编码哈希/内存完整性校验免root无法绕过"
-            android:textColor="@color/glass_text_tertiary"
+            android:textColor="@color/md_text_tertiary"
             android:textSize="10sp" />
 
         <LinearLayout

@@ -98,7 +98,7 @@ public class BreakpointActivity extends Activity {
         if (list.isEmpty()) {
             TextView empty = new TextView(this);
             empty.setText("暂无断点。到「调试任务」里配置后点「保存为断点」。");
-            empty.setTextColor(getResources().getColor(R.color.glass_text_tertiary));
+            empty.setTextColor(getResources().getColor(R.color.md_text_tertiary));
             empty.setTextSize(12);
             empty.setPadding(dp(8), dp(8), dp(8), dp(8));
             bpList.addView(empty);
@@ -112,7 +112,7 @@ public class BreakpointActivity extends Activity {
     private View makeRow(final HookTaskStore.Item it, final int index) {
         LinearLayout card = new LinearLayout(this);
         card.setOrientation(LinearLayout.HORIZONTAL);
-        card.setBackgroundResource(R.drawable.bg_glass_card);
+        card.setBackgroundResource(R.drawable.md_card_bg);
         card.setPadding(dp(12), dp(10), dp(12), dp(10));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -134,7 +134,7 @@ public class BreakpointActivity extends Activity {
         texts.setLayoutParams(new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         TextView t1 = new TextView(this);
         t1.setText(it.title());
-        t1.setTextColor(getResources().getColor(R.color.glass_text_primary));
+        t1.setTextColor(getResources().getColor(R.color.md_text_primary));
         t1.setTextSize(14);
         texts.addView(t1);
         TextView t2 = new TextView(this);
@@ -146,14 +146,14 @@ public class BreakpointActivity extends Activity {
         if (it.condition != null && !it.condition.trim().isEmpty()) sb.append("条件=").append(it.condition).append(" ");
         if (it.bypassDebug) sb.append("反调试 ");
         t2.setText(sb.toString().trim());
-        t2.setTextColor(getResources().getColor(R.color.glass_text_tertiary));
+        t2.setTextColor(getResources().getColor(R.color.md_text_tertiary));
         t2.setTextSize(11);
         texts.addView(t2);
         card.addView(texts);
 
         TextView del = new TextView(this);
         del.setText("删除");
-        del.setTextColor(getResources().getColor(R.color.glass_accent_red));
+        del.setTextColor(getResources().getColor(R.color.md_danger));
         del.setTextSize(12);
         del.setPadding(dp(10), dp(6), dp(4), dp(6));
         del.setOnClickListener(new View.OnClickListener() {

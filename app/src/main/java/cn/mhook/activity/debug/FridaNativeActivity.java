@@ -272,7 +272,7 @@ public class FridaNativeActivity extends Activity {
                         GadgetManager.restartApp(pkg);
                         // 把本页拉回前台，避免等待/打包时被系统后台限制
                         try {
-                            cn.mhook.msu.su.getOutput("am start -n cn.mhook.mhook/cn.mhook.activity.debug.FridaNativeActivity"
+                            cn.mhook.msu.su.getOutput("am start -n " + getPackageName() + "/cn.mhook.activity.debug.FridaNativeActivity"
                                     + " --es pkg " + pkg + " --es name " + (appName == null ? "" : appName));
                         } catch (Throwable ignored) {
                         }
@@ -550,8 +550,8 @@ public class FridaNativeActivity extends Activity {
 
     private void setMode(String mode) {
         filterMode = mode;
-        int on = getResources().getColor(R.color.glass_accent_cyan);
-        int off = getResources().getColor(R.color.glass_text_secondary);
+        int on = getResources().getColor(R.color.md_primary);
+        int off = getResources().getColor(R.color.md_text_secondary);
         ((android.widget.TextView) findViewById(R.id.btn_mode_all)).setTextColor("all".equals(mode) ? on : off);
         ((android.widget.TextView) findViewById(R.id.btn_mode_call)).setTextColor("call".equals(mode) ? on : off);
         ((android.widget.TextView) findViewById(R.id.btn_mode_return)).setTextColor("return".equals(mode) ? on : off);

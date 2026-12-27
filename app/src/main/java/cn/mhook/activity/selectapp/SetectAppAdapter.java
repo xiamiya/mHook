@@ -47,9 +47,9 @@ public class SetectAppAdapter extends BaseQuickAdapter<SelectAppItem, BaseViewHo
                 .setText(R.id.item_ver,item.getVer())
                 .setText(R.id.item_pkg,item.getPkg());
         if (SelectActivity.ret.contains(item.getPkg())){
-            helper.getView(R.id.appInfoItem).setBackgroundResource(R.drawable.bg_glass_card_selected);
+            helper.getView(R.id.appInfoItem).setBackgroundResource(R.drawable.md_card_selected_bg);
         }else {
-            helper.getView(R.id.appInfoItem).setBackgroundResource(R.drawable.bg_glass_card);
+            helper.getView(R.id.appInfoItem).setBackgroundResource(R.drawable.md_card_bg);
         }
     }
 }

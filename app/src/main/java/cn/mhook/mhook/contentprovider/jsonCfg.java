@@ -23,7 +23,7 @@ public class jsonCfg {
 
     public static Boolean addCfg(String pkg,Boolean enable,Boolean canUse,String keyStr,JSONObject config,Boolean useSdcard){
         if (getCfgByKey(keyStr)==null){
-            Uri bookUri = Uri.parse("content://mHookData/jsonCfg");
+            Uri bookUri = Uri.parse("content://xm.mhook.pro.mHookData/jsonCfg");
             ContentValues values = new ContentValues();
             values.put("pkg",pkg);
             values.put("enable",false);
@@ -39,7 +39,7 @@ public class jsonCfg {
     }
 
     public static JSONObject getCfgByKey(String keyStr){
-        Uri bookUri = Uri.parse("content://mHookData/jsonCfg");
+        Uri bookUri = Uri.parse("content://xm.mhook.pro.mHookData/jsonCfg");
         Cursor bookCursor = context.getContentResolver().query(bookUri, new String[]{"_id", "keyStr","config"}, "keyStr=?", new String[]{keyStr}, null);
         if (bookCursor != null) {
             while (bookCursor.moveToNext()) {
@@ -56,7 +56,7 @@ public class jsonCfg {
 
     public static JSONArray getAllCfg(){
         JSONArray ret = new JSONArray();
-        Uri bookUri = Uri.parse("content://mHookData/jsonCfg");
+        Uri bookUri = Uri.parse("content://xm.mhook.pro.mHookData/jsonCfg");
         Cursor bookCursor = context.getContentResolver().query(bookUri, new String[]{"_id", "pkg", "config", "KeyStr","enable","canUse","useSdcard"}, "", null, null);
         if (bookCursor != null) {
             while (bookCursor.moveToNext()) {
@@ -87,7 +87,7 @@ public class jsonCfg {
 
     public static JSONArray getAllCfgByPkg(String pkg){
         JSONArray ret = new JSONArray();
-        Uri bookUri = Uri.parse("content://mHookData/jsonCfg");
+        Uri bookUri = Uri.parse("content://xm.mhook.pro.mHookData/jsonCfg");
         Cursor bookCursor = context.getContentResolver().query(bookUri, new String[]{"_id", "pkg", "config", "KeyStr","enable"}, "pkg=?", new String[]{pkg}, null);
         if (bookCursor != null) {
             while (bookCursor.moveToNext()) {
@@ -107,7 +107,7 @@ public class jsonCfg {
     }
 
     public static void setEnable(Boolean enable,String KeyStr){
-        Uri bookUri = Uri.parse("content://mHookData/jsonCfg");
+        Uri bookUri = Uri.parse("content://xm.mhook.pro.mHookData/jsonCfg");
         ContentValues values = new ContentValues();
         values.put("enable",enable);
         context.getContentResolver().update(bookUri,values,"KeyStr=?",new String[]{KeyStr});
@@ -115,7 +115,7 @@ public class jsonCfg {
     }
 
     public static void delConfig(String pkg,String key){
-        Uri bookUri = Uri.parse("content://mHookData/jsonCfg");
+        Uri bookUri = Uri.parse("content://xm.mhook.pro.mHookData/jsonCfg");
         RxFileTool.deleteFile(jsonDir+pkg+"/jsonCfg/"+key+".json");
         context.getContentResolver().delete(bookUri,"KeyStr=?",new String[]{key});
     }

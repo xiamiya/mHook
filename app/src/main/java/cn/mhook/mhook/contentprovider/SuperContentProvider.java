@@ -12,7 +12,14 @@ import androidx.annotation.Nullable;
 
 public class SuperContentProvider extends ContentProvider {
     private SQLiteDatabase db;
-    private static final String MAUTHORITIESNAME = "mHookData";
+    /**
+     * 清单里 authority 已改为 ${applicationId}.mHookData（= xm.mhook.pro.mHookData），
+     * 调用方（appCfg / jsonCfg / PrintData / Xposed 模块）也用这个。matcher 必须与清单一致，
+     * 否则 match() 永远 NO_MATCH：query 返回 null、insert/update 无效果（配置页点击全失效）。
+     * 旧名保留注册，兼容可能的老调用。
+     */
+    private static final String MAUTHORITIESNAME = "xm.mhook.pro.mHookData";
+    private static final String MAUTHORITIESNAME_LEGACY = "mHookData";
     private static UriMatcher matcher = new UriMatcher(UriMatcher.NO_MATCH);
     private static final int print = 1;
     private static final int jsonCfg = 2;
@@ -26,6 +33,9 @@ public class SuperContentProvider extends ContentProvider {
         matcher.addURI(MAUTHORITIESNAME, "print", print);
         matcher.addURI(MAUTHORITIESNAME, "jsonCfg", jsonCfg);
         matcher.addURI(MAUTHORITIESNAME, "appCfg", appCfg);
+        matcher.addURI(MAUTHORITIESNAME_LEGACY, "print", print);
+        matcher.addURI(MAUTHORITIESNAME_LEGACY, "jsonCfg", jsonCfg);
+        matcher.addURI(MAUTHORITIESNAME_LEGACY, "appCfg", appCfg);
     }
 
     @Override

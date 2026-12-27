@@ -1,6 +1,15 @@
-rootProject.name='mHook'
-include ':app',':library'
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+        maven { url = uri("https://chaquo.com/maven") }
+    }
+}
+rootProject.name = 'mHookPro'
+include ':app', ':library', ':fartmod'
+// BlackBoxReborn 沙箱内核随仓库一起分发（位于仓库根目录 BlackBoxReborn/）
 include ':Bcore', ':black-reflection', ':compiler'
-project(':Bcore').projectDir = new File(rootDir, '../BlackBoxReborn/Bcore')
-project(':black-reflection').projectDir = new File(rootDir, '../BlackBoxReborn/black-reflection')
-project(':compiler').projectDir = new File(rootDir, '../BlackBoxReborn/compiler')
+project(':Bcore').projectDir = new File(rootDir, 'BlackBoxReborn/Bcore')
+project(':black-reflection').projectDir = new File(rootDir, 'BlackBoxReborn/black-reflection')
+project(':compiler').projectDir = new File(rootDir, 'BlackBoxReborn/compiler')

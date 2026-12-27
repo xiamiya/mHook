@@ -177,7 +177,7 @@ public class AiActivity extends Activity {
                             appName = name;
                             aiAppName.setText(appName + "\n" + pkg
                                     + "\n提示：请将需分析应用复制到您所用的 MCP 服务器指定目录");
-                            aiAppName.setTextColor(getResources().getColor(R.color.glass_accent_blue));
+                            aiAppName.setTextColor(getResources().getColor(R.color.md_primary));
                         }
                     });
                 } catch (final Throwable t) {
@@ -700,17 +700,17 @@ public class AiActivity extends Activity {
 
         TextView tv = new TextView(this);
         tv.setText(label);
-        tv.setTextColor(getResources().getColor(R.color.glass_text_secondary));
+        tv.setTextColor(getResources().getColor(R.color.md_text_secondary));
         tv.setTextSize(13);
         tv.setPadding(0, dp * 8, 0, dp * 4);
         container.addView(tv);
 
         EditText et = new EditText(this);
         et.setHint(helper == null ? label : helper);
-        et.setHintTextColor(getResources().getColor(R.color.glass_text_tertiary));
-        et.setTextColor(getResources().getColor(R.color.glass_text_primary));
+        et.setHintTextColor(getResources().getColor(R.color.md_text_tertiary));
+        et.setTextColor(getResources().getColor(R.color.md_text_primary));
         et.setText(def == null ? "" : def);
-        et.setBackgroundResource(R.drawable.bg_input_glass);
+        et.setBackgroundResource(R.drawable.md_card_bg);
         et.setPadding(dp * 14, dp * 10, dp * 14, dp * 10);
         et.setInputType(inputType);
         container.addView(et);
@@ -718,7 +718,7 @@ public class AiActivity extends Activity {
         if (helper != null) {
             TextView h = new TextView(this);
             h.setText(helper);
-            h.setTextColor(getResources().getColor(R.color.glass_text_tertiary));
+            h.setTextColor(getResources().getColor(R.color.md_text_tertiary));
             h.setTextSize(11);
             h.setPadding(0, dp * 4, 0, dp * 2);
             container.addView(h);

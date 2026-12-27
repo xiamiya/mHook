@@ -44,6 +44,23 @@ public class UpdateManager {
 
     /** 检查更新并弹窗。manual=true 来自设置页（无更新/失败都给反馈）；false 为启动自动检测（安静）。 */
     public static void checkAndShow(final Activity activity, final boolean manual) {
+        checkAndShow(activity, manual, null);
+    }
+
+    /**
+     * 带「弹窗结束」回调的版本。
+     *
+     * 为什么要这个：启动时更新弹窗和公告弹窗会同时出现，两个 AlertDialog 叠
+     * 在一起很难看。调用方用这个回调把公告排在更新之后。
+     *
+     * onDone 的保证：
+     * - **一定只回调一次**（检测失败、无更新、有更新后关闭，三种路径都覆盖）
+     * - 在主线程执行
+     * - Activity 已 finish/destroy 时也回调（由调用方自己判活），
+     *   否则公告会因为一次失败的检测被永久卡住
+     */
+    public static void checkAndShow(final Activity activity, final boolean manual,
+                                    final Runnable onDone) {
         new Thread(new Runnable() {
             @Override
             public void run() {
@@ -51,42 +68,62 @@ public class UpdateManager {
                 try {
                     info = UpdateChecker.fetchLatest();
                 } catch (final Throwable t) {
-                    if (manual) {
-                        activity.runOnUiThread(new Runnable() {
-                            @Override
-                            public void run() {
-                                showError(activity, t);
-                            }
-                        });
-                    }
+                    activity.runOnUiThread(new Runnable() {
+                        @Override
+                        public void run() {
+                            if (manual) showError(activity, t);
+                        }
+                    });
+                    fireDone(activity, onDone);
                     return;
                 }
                 activity.runOnUiThread(new Runnable() {
                     @Override
                     public void run() {
-                        handleResult(activity, info, manual);
+                        showResult(activity, info, manual, onDone);
                     }
                 });
             }
         }).start();
     }
 
-    private static void handleResult(Activity activity, UpdateChecker.ReleaseInfo info, boolean manual) {
+    /** 主线程上执行收尾回调。调用方负责判活，这里不吞掉回调。 */
+    private static void fireDone(Activity activity, final Runnable onDone) {
+        if (onDone == null) return;
+        activity.runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                onDone.run();
+            }
+        });
+    }
+
+    /**
+     * 根据版本比较结果决定弹什么，并在弹窗关闭后回调 onDone。
+     * 没有弹窗时立刻回调。
+     */
+    private static void showResult(final Activity activity, UpdateChecker.ReleaseInfo info,
+                                   boolean manual, final Runnable onDone) {
         String cur = currentVersion(activity);
         int cmp = UpdateChecker.compareVersion(info.tagName, "v" + cur);
         if (cmp <= 0) {
-            if (manual) showUpToDate(activity, cur);
+            if (manual) {
+                showUpToDate(activity, cur, onDone);
+            } else {
+                fireDone(activity, onDone);
+            }
             return;
         }
         // 仅启动自动检测支持"不再提示"；手动检测始终弹窗
         if (!manual && info.tagName != null && info.tagName.equals(ignoredVersion(activity))) {
+            fireDone(activity, onDone);
             return;
         }
-        showUpdate(activity, info, manual);
+        showUpdate(activity, info, manual, onDone);
     }
 
-    private static void showUpToDate(Activity activity, String cur) {
-        new AlertDialog.Builder(activity)
+    private static void showUpToDate(Activity activity, String cur, final Runnable onDone) {
+        AlertDialog d = new AlertDialog.Builder(activity)
                 .setTitle("已是最新版本")
                 .setMessage("当前已是最新版本 v" + cur)
                 .setPositiveButton("知道了", new DialogInterface.OnClickListener() {
@@ -95,7 +132,15 @@ public class UpdateManager {
                         dialog.dismiss();
                     }
                 })
-                .create().show();
+                .create();
+        // 无论点按钮、返回键还是点外部，都走 onDismiss，不会漏回调
+        d.setOnDismissListener(new DialogInterface.OnDismissListener() {
+            @Override
+            public void onDismiss(DialogInterface dialog) {
+                if (onDone != null) onDone.run();
+            }
+        });
+        d.show();
     }
 
     private static void showError(Activity activity, Throwable t) {
@@ -118,7 +163,8 @@ public class UpdateManager {
                 .create().show();
     }
 
-    private static void showUpdate(final Activity activity, final UpdateChecker.ReleaseInfo info, final boolean manual) {
+    private static void showUpdate(final Activity activity, final UpdateChecker.ReleaseInfo info,
+                                   final boolean manual, final Runnable onDone) {
         StringBuilder msg = new StringBuilder();
         msg.append("当前版本：v").append(currentVersion(activity)).append('\n');
         msg.append("最新版本：").append(info.tagName);
@@ -158,8 +204,15 @@ public class UpdateManager {
                 }
                 openBrowser(activity, info.apkUrl);
             }
-        })
-        .create().show();
+        });
+        AlertDialog d = builder.create();
+        d.setOnDismissListener(new DialogInterface.OnDismissListener() {
+            @Override
+            public void onDismiss(DialogInterface dialog) {
+                if (onDone != null) onDone.run();
+            }
+        });
+        d.show();
     }
 
     private static void openBrowser(Activity activity, String url) {

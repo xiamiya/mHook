@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/bg_home_gradient"
+    android:background="@color/md_bg"
     android:orientation="vertical">
 
     <LinearLayout
@@ -25,7 +25,7 @@
             android:foreground="?android:attr/selectableItemBackgroundBorderless"
             android:padding="8dp"
             android:src="@drawable/ic_back"
-            android:tint="@color/glass_text_primary" />
+            android:tint="@color/md_text_primary" />
 
         <TextView
             android:id="@+id/page_title"
@@ -34,7 +34,7 @@
             android:layout_marginLeft="8dp"
             android:layout_weight="1"
             android:text="应用行为控制"
-            android:textColor="@color/glass_text_primary"
+            android:textColor="@color/md_text_primary"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -42,14 +42,14 @@
             android:id="@+id/btn_add"
             android:layout_width="wrap_content"
             android:layout_height="36dp"
-            android:background="@drawable/bg_glass_btn"
+            android:background="@drawable/md_button_outline"
             android:clickable="true"
             android:focusable="true"
             android:gravity="center"
             android:paddingLeft="16dp"
             android:paddingRight="16dp"
             android:text="＋ 添加"
-            android:textColor="@color/glass_text_primary"
+            android:textColor="@color/md_primary"
             android:textSize="13sp"
             android:textStyle="bold" />
     </LinearLayout>
@@ -62,17 +62,17 @@
         android:layout_marginRight="16dp"
         android:layout_marginTop="4dp"
         android:layout_marginBottom="4dp"
-        app:floatingSearch_backgroundColor="@color/glass_bg_top"
+        app:floatingSearch_backgroundColor="@color/md_card"
         app:floatingSearch_close_search_on_keyboard_dismiss="false"
         app:floatingSearch_dimBackground="false"
         app:floatingSearch_dismissOnOutsideTouch="true"
-        app:floatingSearch_hintTextColor="@color/glass_text_secondary"
+        app:floatingSearch_hintTextColor="@color/md_text_secondary"
         app:floatingSearch_leftActionMode="showSearch"
         app:floatingSearch_searchHint="请输入需要搜索的内容"
         app:floatingSearch_showSearchKey="true"
         app:floatingSearch_suggestionsListAnimDuration="250"
-        app:floatingSearch_viewTextColor="@color/glass_text_primary"
-        app:floatingSearch_viewSearchInputTextColor="@color/glass_text_primary" />
+        app:floatingSearch_viewTextColor="@color/md_text_primary"
+        app:floatingSearch_viewSearchInputTextColor="@color/md_text_primary" />
 
     <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
         android:id="@+id/refresh_layout"

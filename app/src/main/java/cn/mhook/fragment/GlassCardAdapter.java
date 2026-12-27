@@ -44,7 +44,7 @@ public class GlassCardAdapter extends BaseQuickAdapter<GlassItem, BaseViewHolder
         TextView badge = helper.getView(R.id.badge);
         if (badge != null) {
             if (item.badge != null && !item.badge.isEmpty()) {
-                int accent = item.badgeColor == 0 ? ContextCompat.getColor(getContext(), R.color.glass_accent_blue) : item.badgeColor;
+                int accent = item.badgeColor == 0 ? ContextCompat.getColor(getContext(), R.color.md_primary) : item.badgeColor;
                 badge.setText(item.badge);
                 badge.setTextColor(accent);
                 if (badge.getBackground() != null) {

@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/md_bg"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/md_card_bg"
+            android:lineSpacingExtra="4dp"
+            android:padding="14dp"
+            android:text="注册需要 16 位邀请码，可在网页版个人中心生成或向管理员索取。注册成功后自动登录。"
+            android:textColor="@color/md_text_secondary"
+            android:textSize="12sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:layout_marginBottom="6dp"
+            android:paddingLeft="2dp"
+            android:text="邀请码"
+            android:textColor="@color/md_text_secondary"
+            android:textSize="12sp" />
+
+        <EditText
+            android:id="@+id/et_code"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:background="@drawable/md_card_bg"
+            android:hint="16 位邀请码，如 ABCD-EFGH-IJKL-MNOP"
+            android:inputType="textCapCharacters"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:singleLine="true"
+            android:textColor="@color/md_text_primary"
+            android:textColorHint="@color/md_text_tertiary"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tv_code_hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:paddingLeft="2dp"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="6dp"
+            android:paddingLeft="2dp"
+            android:text="用户名"
+            android:textColor="@color/md_text_secondary"
+            android:textSize="12sp" />
+
+        <EditText
+            android:id="@+id/et_name"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:background="@drawable/md_card_bg"
+            android:hint="登录用的用户名"
+            android:inputType="text"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:singleLine="true"
+            android:textColor="@color/md_text_primary"
+            android:textColorHint="@color/md_text_tertiary"
+            android:textSize="14sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="6dp"
+            android:paddingLeft="2dp"
+            android:text="密码（至少 6 位）"
+            android:textColor="@color/md_text_secondary"
+            android:textSize="12sp" />
+
+        <EditText
+            android:id="@+id/et_pwd"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:background="@drawable/md_card_bg"
+            android:hint="设置密码"
+            android:inputType="textPassword"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:singleLine="true"
+            android:textColor="@color/md_text_primary"
+            android:textColorHint="@color/md_text_tertiary"
+            android:textSize="14sp" />
+
+        <ProgressBar
+            android:id="@+id/pw_bar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="4dp"
+            android:layout_marginTop="8dp"
+            android:max="4"
+            android:progress="0"
+            android:progressTint="@color/md_danger" />
+
+        <TextView
+            android:id="@+id/tv_pw_hint"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:paddingLeft="2dp"
+            android:text="至少 6 位"
+            android:textColor="@color/md_text_tertiary"
+            android:textSize="11sp" />
+
+        <EditText
+            android:id="@+id/et_pwd2"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/md_card_bg"
+            android:hint="再次输入密码"
+            android:inputType="textPassword"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:singleLine="true"
+            android:textColor="@color/md_text_primary"
+            android:textColorHint="@color/md_text_tertiary"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/btn_register"
+            android:layout_width="match_parent"
+            android:layout_height="46dp"
+            android:layout_marginTop="18dp"
+            android:background="@drawable/md_button_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="注册并登录"
+            android:textColor="#FFFFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_msg"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textColor="@color/md_danger"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/btn_to_login"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center"
+            android:padding="8dp"
+            android:text="已有账号？去登录"
+            android:textColor="@color/md_primary"
+            android:textSize="13sp" />
+    </LinearLayout>
+</ScrollView>

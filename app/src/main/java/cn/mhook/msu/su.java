@@ -15,23 +15,29 @@ public class su {
     public static RxCmdShell.Session session;
 
     public static void init(Context context){
+        final Context ctx = context;
         new Thread(new Runnable(){
             @Override
             public void run(){
-                Root root = new Root.Builder().build().blockingGet();
-                if(root.getState() == Root.State.ROOTED){
-                    session = RxCmdShell.builder().build().open().blockingGet();
-                    Cmd.builder(
-                            "su",
-                            "setenforce 0",
-                            "mount -o remount /data",
-                            "cd /data/",
-                            "mkdir mHook",
-                            "chmod -R 777 mHook")
-                            .execute(session);
-                    initPath(context);
-                } else {
-                    // 无 root 设备静默跳过：沙箱免root动态分析不依赖 root，不再弹提示
+                // 后台线程未捕获异常会直接杀进程（表现为启动/进页面闪退），整段包住
+                try {
+                    Root root = new Root.Builder().build().blockingGet();
+                    if(root.getState() == Root.State.ROOTED){
+                        session = RxCmdShell.builder().build().open().blockingGet();
+                        Cmd.builder(
+                                "su",
+                                "setenforce 0",
+                                "mount -o remount /data",
+                                "cd /data/",
+                                "mkdir mHook",
+                                "chmod -R 777 mHook")
+                                .execute(session);
+                        initPath(ctx);
+                    } else {
+                        // 无 root 设备静默跳过：沙箱免root动态分析不依赖 root，不再弹提示
+                    }
+                } catch (Throwable t) {
+                    Log.e("su", "init err: " + t);
                 }
             }
         }).start();
